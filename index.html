@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <meta name="theme-color" content="#10233f">
-<meta name="application-name" content="ÉquiComptes V9.0.5">
+<meta name="application-name" content="ÉquiComptes V9.0.6">
 <meta name="apple-mobile-web-app-title" content="ÉquiComptes V9">
 <meta name="description" content="Répartition des salaires, échéanciers photo ou manuels, revenus complémentaires et remboursements à 50/50.">
-<title>ÉquiComptes V9.0.5 · Multi-foyers synchronisés</title>
+<title>ÉquiComptes V9.0.6 · Multi-foyers synchronisés</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-v9-192.png">
 <link rel="apple-touch-icon" href="./icon-v9-192.png">
@@ -345,7 +345,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.0.5</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label aria-label="Choisir le mois"><input id="month" class="month-input" type="month"></label></div></header>
+<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.0.6</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label aria-label="Choisir le mois"><input id="month" class="month-input" type="month"></label></div></header>
 <div class="beta-sync-strip" aria-label="Connexion et foyer">
   <div class="beta-strip-status">
     <span id="beta-sync-indicator" role="status" aria-live="polite" data-sync-state="neutral">Connexion en cours…</span>
@@ -380,7 +380,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <p class="note" id="v9-income-footer">Les sommes à reverser sont intégrées aux virements calculés. Ces versements ne changent pas le prorata des salaires.</p></div>
 <div class="section-top"><h2>Charges retenues</h2><span id="count-selected" class="hint">—</span></div><div class="card"><div class="breakdown"><div class="metric"><span>Communes</span><strong id="common-total">0 €</strong></div><div class="metric"><span>Perso Personne 1</span><strong id="personal-n-total">0 €</strong></div><div class="metric"><span>Perso Personne 2</span><strong id="personal-a-total">0 €</strong></div></div><div class="small-transfer" style="margin-top:14px"><span>À réserver pour les charges</span><strong id="all-total">0 €</strong></div><div class="btnbar"><button class="btn secondary wide" id="go-charges">☷ Choisir et ajuster les charges</button></div></div>
 <div class="card" id="monthly-movements"></div><div class="debt-quick" aria-label="Remboursements personnels"><div class="mini-title">↔ Dépenses communes payées personnellement</div><div class="debt-quick-row"><div class="debt-quick-result" id="debt-quick-result">Aucun remboursement en attente</div><button type="button" class="btn tiny" id="go-partage">Ouvrir ↗</button></div></div>
-<div class="btnbar"><button class="btn primary" id="save-month">✓ Enregistrer ce mois</button><button class="btn" id="copy-result">▤ Copier les virements</button></div><p class="footnote" id="v9-calcul-footer">La répartition des charges communes se base sur les salaires, qu’ils arrivent sur le compte joint ou sur les comptes personnels. Les revenus complémentaires déclarés arrivent sur le joint et sont attribués à leur bénéficiaire. Aucun virement bancaire n’est effectué par cette application.</p>
+<div class="btnbar"><button class="btn primary" id="save-month">✓ Enregistrer ce mois</button><button class="btn" id="copy-result">▤ Copier les virements</button></div><p class="note" id="month-archive-note" hidden></p><p class="footnote" id="v9-calcul-footer">La répartition des charges communes se base sur les salaires, qu’ils arrivent sur le compte joint ou sur les comptes personnels. Les revenus complémentaires déclarés arrivent sur le joint et sont attribués à leur bénéficiaire. Aucun virement bancaire n’est effectué par cette application.</p>
 </section>
 <section id="pane-charges" class="pane">
 <div class="section-top"><h2>Charges du mois</h2><button id="add-charge-top" class="btn primary tiny">＋ Ajouter</button></div>
@@ -490,9 +490,9 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.0.5">
+<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.0.6">
  <div class="beta-gate-card">
-  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.0.5</strong><small>Multi-foyers • synchronisation privée</small></div></div>
+  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.0.6</strong><small>Multi-foyers • synchronisation privée</small></div></div>
   <p class="beta-gate-warn">Une anomalie de fonctionnement ? Merci de la signaler à la personne qui t’a partagé ÉquiComptes.</p>
   <p id="beta-gate-message" class="beta-gate-message" role="status" aria-live="polite">Préparation de la connexion…</p>
   <section id="beta-config-panel" hidden>
@@ -565,7 +565,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <button class="btn" data-v82-action="help">? Aide et suggestions</button>
 <button class="btn" data-v82-action="share">▦ Partager ÉquiComptes</button>
 <button class="btn" data-v82-action="banking">⇄ Changer de mode bancaire</button>
-</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.0.5 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
+</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.0.6 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
 <dialog id="v82-share" class="dialog" aria-labelledby="v82-share-title"><div class="dialog-inner">
 <div class="dialog-title"><h2 id="v82-share-title">Partager ÉquiComptes</h2><button class="close" data-v82-close="v82-share" aria-label="Fermer">×</button></div>
 <p class="note">Faites scanner ce QR code pour ouvrir l'application officielle et l'installer sur un téléphone.</p>
@@ -1008,7 +1008,8 @@ function renderResults(){
 let editingIncomeId=null, addingIncomeFromTemplate='', settingsTemplateDraft=[];
 function renderIncome(){
  const closed=labIsClosed(state.month);
- for(const id of ['add-income','apply-default-salaries','salary-p1','salary-p2','salary-bank-p1','salary-bank-p2','save-month','add-charge-top'])by(id).disabled=closed;
+ for(const id of ['add-income','apply-default-salaries','salary-p1','salary-p2','salary-bank-p1','salary-bank-p2','add-charge-top'])by(id).disabled=closed;
+ renderMonthArchiveButton();
  const items=monthIncome(),extra=compute().extra;
  const separate=window.EQUI_LAB_TEST&&labModeAt(state.month)==='separate';
  by('incomes-count').textContent=items.filter(x=>x.enabled).length+' pris en compte ce mois';
@@ -1282,13 +1283,45 @@ Solde cible du compte joint après transferts : ${fmt(r.jointKeep)} (${fmt(r.joi
 async function copyResult(){const r=compute();
  const separate=labModeAt(state.month)==='separate',remaining=separate?null:movementState(r).remaining;
  const t=separate?resultText(r):withNames(resultText({...r,netN:remaining.p1,netA:remaining.p2}));try{if(navigator.clipboard&&window.isSecureContext)await navigator.clipboard.writeText(t);else{const e=document.createElement('textarea');e.value=t;e.style.position='fixed';e.style.left='-99999px';document.body.append(e);e.select();if(!document.execCommand('copy'))throw Error('Copie impossible');e.remove()}toast('Récapitulatif copié !')}catch(e){toast('Copie indisponible : utilise une sauvegarde ou une capture d’écran.')}}
+function monthArchiveStatus(month=state.month){
+ if(state.history.some(h=>h.month===month))return 'saved';
+ if(labFrozenAt(month))return 'recover';
+ if(labIsClosed(month))return state.monthlySalaries[month]?'late':'missing';
+ return 'open';
+}
+function renderMonthArchiveButton(){
+ const b=by('save-month'),status=monthArchiveStatus();
+ b.disabled=status==='saved'||status==='missing';
+ b.textContent=status==='saved'?'✓ Mois enregistré et clôturé':status==='recover'?'✓ Restaurer l’archive du mois':status==='late'?'✓ Enregistrer le mois passé':status==='missing'?'Données du mois indisponibles':'✓ Enregistrer ce mois';
+ const note=by('month-archive-note');
+ note.textContent=status==='saved'?'Ce mois est déjà présent dans l’historique.':status==='recover'?'Le résultat du mois est verrouillé mais son archive est absente. La restauration conserve le calcul enregistré.':status==='late'?'Le mois est passé mais non archivé. Vérifie les montants affichés avant de l’enregistrer. Les autres modifications restent bloquées.':status==='missing'?'Aucune donnée de salaire enregistrée pour ce mois passé. Consulte une sauvegarde.':'';
+ note.hidden=!note.textContent;
+}
 function saveMonth(){
- if(!editableMonth())return;
+ const month=state.month,status=monthArchiveStatus(month);
+ if(status==='saved'||status==='missing'){renderMonthArchiveButton();return;}
  const needs=labReasons(false);
  if(needs.length){toast('Avant la clôture · '+needs.join(' · '));return}
- labFreezeMonth(state.month);
- if(!persist())return;
- renderIncome();renderCharges();renderHistory();toast(labelMonth(state.month)+' enregistré');
+ const frozen=labFrozenAt(month),incomes=monthIncome();
+ if(status==='recover'){
+  const extra={p1:0,p2:0,common:0};
+  for(const inc of incomes)if(inc.enabled){const parts=bonusParts(inc);for(const who of Object.keys(extra))extra[who]+=parts[who];}
+  if(!frozen.result||!Array.isArray(frozen.charges)||!frozen.result.extra||Object.keys(extra).some(who=>extra[who]!==frozen.result.extra[who])){
+   toast('Archive incomplète : les revenus ou charges ne correspondent pas au calcul verrouillé. Consulte une sauvegarde.');return;
+  }
+ }
+ if(status!=='open'&&!confirm(status==='recover'?'Restaurer l’archive du mois à partir du calcul verrouillé ?':'Enregistrer ce mois passé avec les montants affichés et les virements confirmés ?'))return;
+ const previousHistory=state.history.slice(),previousFrozen=state.lab.frozen[month];
+ if(status==='recover'){
+  state.history.push({month,savedAt:frozen.savedAt||new Date().toISOString(),result:JSON.parse(JSON.stringify({...frozen.result,labMode:frozen.mode})),charges:JSON.parse(JSON.stringify(frozen.charges)),additionalIncome:JSON.parse(JSON.stringify(incomes))});
+  state.history.sort((a,b)=>b.month.localeCompare(a.month));
+ }else labFreezeMonth(month);
+ if(!persist()){
+  state.history=previousHistory;
+  if(previousFrozen===undefined)delete state.lab.frozen[month];else state.lab.frozen[month]=previousFrozen;
+  renderIncome();renderCharges();renderHistory();return;
+ }
+ renderIncome();renderCharges();renderHistory();toast(labelMonth(month)+' enregistré');
 }
 function renderHistory(){
  by('history-list').innerHTML=state.history.length?state.history.map(x=>{
@@ -2287,7 +2320,7 @@ setTimeout(()=>{
  refresh();
 })();
 </script>
-<script type="module" src="./sync-v8.js?v=9.0.5"></script>
+<script type="module" src="./sync-v8.js?v=9.0.6"></script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(()=>{});}</script>
 <script>
 // Masquage visuel local : ne modifie jamais les données du foyer.
