@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <meta name="theme-color" content="#10233f">
-<meta name="application-name" content="ÉquiComptes V9.0.4">
+<meta name="application-name" content="ÉquiComptes V9.0.5">
 <meta name="apple-mobile-web-app-title" content="ÉquiComptes V9">
 <meta name="description" content="Répartition des salaires, échéanciers photo ou manuels, revenus complémentaires et remboursements à 50/50.">
-<title>ÉquiComptes V9.0.4 · Multi-foyers synchronisés</title>
+<title>ÉquiComptes V9.0.5 · Multi-foyers synchronisés</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-v9-192.png">
 <link rel="apple-touch-icon" href="./icon-v9-192.png">
@@ -345,7 +345,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.0.4</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label aria-label="Choisir le mois"><input id="month" class="month-input" type="month"></label></div></header>
+<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.0.5</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label aria-label="Choisir le mois"><input id="month" class="month-input" type="month"></label></div></header>
 <div class="beta-sync-strip" aria-label="Connexion et foyer">
   <div class="beta-strip-status">
     <span id="beta-sync-indicator" role="status" aria-live="polite" data-sync-state="neutral">Connexion en cours…</span>
@@ -490,9 +490,9 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.0.4">
+<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.0.5">
  <div class="beta-gate-card">
-  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.0.4</strong><small>Multi-foyers • synchronisation privée</small></div></div>
+  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.0.5</strong><small>Multi-foyers • synchronisation privée</small></div></div>
   <p class="beta-gate-warn">Une anomalie de fonctionnement ? Merci de la signaler à la personne qui t’a partagé ÉquiComptes.</p>
   <p id="beta-gate-message" class="beta-gate-message" role="status" aria-live="polite">Préparation de la connexion…</p>
   <section id="beta-config-panel" hidden>
@@ -565,7 +565,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <button class="btn" data-v82-action="help">? Aide et suggestions</button>
 <button class="btn" data-v82-action="share">▦ Partager ÉquiComptes</button>
 <button class="btn" data-v82-action="banking">⇄ Changer de mode bancaire</button>
-</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.0.4 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
+</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.0.5 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
 <dialog id="v82-share" class="dialog" aria-labelledby="v82-share-title"><div class="dialog-inner">
 <div class="dialog-title"><h2 id="v82-share-title">Partager ÉquiComptes</h2><button class="close" data-v82-close="v82-share" aria-label="Fermer">×</button></div>
 <p class="note">Faites scanner ce QR code pour ouvrir l'application officielle et l'installer sur un téléphone.</p>
@@ -811,10 +811,11 @@ function persist(){
 }
 function monthIncome(){
  const actual=state.additionalIncome.filter(x=>x.month===state.month);
+ if(!labIsClosed(state.month))return actual;
  const archive=state.history.find(h=>h.month===state.month)?.additionalIncome;
- if(!Array.isArray(archive))return actual;
  const completed=state.lab?.confirmedBonuses?.[state.month]||{};
- return archive.map(x=>{
+ const source=Array.isArray(archive)?archive:actual;
+ return source.map(x=>{
   const current=actual.find(row=>row.id===x.id),paid={...x.paid};
   for(const who of ['p1','p2','common'])if(current?.paid?.[who]||completed[x.id]?.[who])paid[who]=true;
   return {...x,paid};
@@ -850,10 +851,26 @@ function renderMovements(r){const el=by('monthly-movements');if(!el)return;if(r.
 document.addEventListener('click',e=>{
  const b=e.target.closest('[data-bonus-id],[data-base-done],[data-base-undo]');if(!b)return;
  const closed=labIsClosed(state.month);
- if(b.dataset.bonusId){const x=monthIncome().find(x=>x.id===b.dataset.bonusId);if(!x||!x.enabled)return;const who=b.dataset.bonusPerson;if(!['p1','p2','common'].includes(who))return;const was=x.paid?.[who];if(!bonusParts(x)[who]||(closed&&was))return;if(!confirm(was?'Annuler cette confirmation ? Aucun mouvement bancaire ne sera annulé.':'Confirmer que ce mouvement de '+fmt(bonusParts(x)[who])+' a déjà été effectué ?'))return;if(closed){
-  const journal=state.lab.confirmedBonuses??={},month=journal[state.month]??={};
-  month[x.id]={...month[x.id],[who]:true};
- }else x.paid={...x.paid,[who]:!was};}
+ if(b.dataset.bonusId){
+  const x=monthIncome().find(x=>x.id===b.dataset.bonusId),who=b.dataset.bonusPerson;
+  if(!x||!x.enabled||!['p1','p2','common'].includes(who))return;
+  const was=x.paid?.[who]===true;
+  if(!bonusParts(x)[who]||(closed&&was))return;
+  const row=closed?null:state.additionalIncome.find(v=>v.month===state.month&&v.id===x.id);
+  if(!closed&&!row){toast('Revenu introuvable. Recharge le mois avant de confirmer.');return;}
+  if(!confirm(was?'Annuler cette confirmation ? Aucun mouvement bancaire ne sera annulé.':'Confirmer que ce mouvement de '+fmt(bonusParts(x)[who])+' a déjà été effectué ?'))return;
+  const previousJournal=state.lab.confirmedBonuses,previousPaid=row?.paid;
+  if(closed){
+   const journal=previousJournal||{},month=journal[state.month]||{};
+   state.lab.confirmedBonuses={...journal,[state.month]:{...month,[x.id]:{...month[x.id],[who]:true}}};
+  }else row.paid={...row.paid,[who]:!was};
+  if(!persist()){
+   if(closed){if(previousJournal===undefined)delete state.lab.confirmedBonuses;else state.lab.confirmedBonuses=previousJournal;}
+   else if(previousPaid===undefined)delete row.paid;else row.paid=previousPaid;
+   renderResults();renderIncome();return;
+  }
+  renderResults();renderIncome();toast(was?'Confirmation annulée':'Virement confirmé et enregistré sur cet appareil');return;
+ }
  else{const p=b.dataset.baseDone||b.dataset.baseUndo,r=compute(),m=movementState(r);if(r.payerReview?.length||!['p1','p2'].includes(p)||(closed&&(b.dataset.baseUndo||m.base[p]===m.done[p])))return;if(!confirm(b.dataset.baseUndo?'Annuler le suivi des mouvements de cette personne pour ce mois ? Aucun virement bancaire ne sera annulé.':'Confirmer le mouvement restant de '+fmt(Math.abs(m.base[p]-m.done[p]))+' pour '+personName(p)+' ?'))return;const key=p==='p1'?'moveN':'moveA';state.monthlySalaries[state.month]={...state.monthlySalaries[state.month],[key]:b.dataset.baseUndo?0:m.base[p]};}
  persist();renderResults();renderIncome();
 });
@@ -2270,7 +2287,7 @@ setTimeout(()=>{
  refresh();
 })();
 </script>
-<script type="module" src="./sync-v8.js?v=9.0.4"></script>
+<script type="module" src="./sync-v8.js?v=9.0.5"></script>
 <script>if("serviceWorker" in navigator && location.protocol==="https:"){navigator.serviceWorker.register("./service-worker.js",{scope:"./"}).catch(()=>{});}</script>
 <script>
 // Masquage visuel local : ne modifie jamais les données du foyer.
