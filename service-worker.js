@@ -1,6 +1,6 @@
-// ÉquiComptes V9.0.5 — cache PWA officiel, identité et icônes Android actualisées.
-const CACHE='equi-v9-0-5-revenus-20261201';
-const APP_FILES=['./','./index.html','./manifest.webmanifest','./service-worker.js','./themes-v9.css?v=1','./themes-v9.js?v=1','./sync-v8.js?v=9.0.5','./firebase-config.json','./icon-v9-192.png','./icon-v9-512.png'];
+// ÉquiComptes V9.0.6 — cache PWA officiel, identité et icônes Android actualisées.
+const CACHE='equi-v9-0-6-archives-20261201';
+const APP_FILES=['./','./index.html','./manifest.webmanifest','./service-worker.js','./themes-v9.css?v=1','./themes-v9.js?v=1','./sync-v8.js?v=9.0.6','./firebase-config.json','./icon-v9-192.png','./icon-v9-512.png'];
 const FIREBASE_SDK='https://www.gstatic.com/firebasejs/13.2.0/';
 self.addEventListener('install',evt=>{
  evt.waitUntil(caches.open(CACHE).then(c=>c.addAll(APP_FILES)).then(()=>self.skipWaiting()));
