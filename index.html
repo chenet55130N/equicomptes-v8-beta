@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <meta name="theme-color" content="#10233f">
-<meta name="application-name" content="ÉquiComptes V9.1.1">
+<meta name="application-name" content="ÉquiComptes V9.1.2">
 <meta name="apple-mobile-web-app-title" content="ÉquiComptes V9">
 <meta name="description" content="Répartition des salaires, échéanciers photo ou manuels, revenus complémentaires et remboursements à 50/50.">
-<title>ÉquiComptes V9.1.1 · Multi-foyers synchronisés</title>
+<title>ÉquiComptes V9.1.2 · Multi-foyers synchronisés</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-v9-192.png">
 <link rel="apple-touch-icon" href="./icon-v9-192.png">
@@ -344,18 +344,14 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 </style>
 <style id="equi-v91-debits">
 .debit-summary .debit-big{font-size:clamp(29px,7vw,42px);font-weight:800;line-height:1.2;color:var(--t-primary,var(--teal));margin:6px 0 16px;font-variant-numeric:tabular-nums}.debit-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.debit-metrics small,.debit-metrics strong{display:block}.debit-metrics strong{font-size:18px;margin-top:3px}.debit-summary progress{width:100%;height:12px;margin:12px 0 0;accent-color:var(--t-primary,var(--teal))}.debit-accounts{border-top:1px solid var(--t-line,var(--line));margin-top:12px;padding-top:6px}.debit-account{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}.debit-account span{min-width:0;overflow-wrap:anywhere}.debit-account strong{white-space:nowrap}.debit-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:start;padding:14px 0;border-bottom:1px solid var(--t-line,var(--line))}.debit-row:last-child{border-bottom:0}.debit-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--t-primary,var(--teal));margin:2px 0}.debit-row-name{font-weight:750;overflow-wrap:anywhere}.debit-row .note{margin:4px 0;font-size:12px}.debit-value{font-weight:750;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.debit-status{font-size:12px;font-weight:650;margin-top:4px}.debit-status.overdue{color:var(--red)}.debit-status.paid{color:var(--t-primary,var(--teal))}.debit-day{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin-top:8px}.debit-day input{width:70px;min-height:34px;padding:4px 6px}.debit-edit{display:block;margin:7px 0 0 auto;font-size:11px;padding:6px 8px;min-height:32px}.debit-row .debit-actual{font-size:12px;white-space:normal;margin-top:3px}.tabs .tab[data-tab=echeances]{min-width:0}.tabs .tab[data-tab=echeances] svg{width:19px;height:19px}.tabs .tab{min-width:0}@media(max-width:420px){.tabs .tab{font-size:10px;padding-left:1px;padding-right:1px}.tabs{gap:2px}.debit-row{gap:6px}.debit-value{font-size:13px}}@media(max-width:340px){.tabs .tab{font-size:9px}}
-</style><style id="equi-v911-month-layout">
-/* Keep the entire native month/year value visible on narrow screens. */
-.top .period-row{flex-wrap:wrap;gap:12px}
-.top .period-row>div{flex:1 1 190px;min-width:0}
-.top .period-row>label{display:block;flex:0 1 210px;min-width:0;max-width:100%;margin-left:auto}
-.top .period-row #month{display:block;box-sizing:border-box;width:100%;max-width:100%;min-width:0;font-size:16px;padding:10px 12px;min-height:44px}
-@media(max-width:300px){.top .period-row>label{flex:1 1 100%}}
+</style><style id="equi-v912-month-layout">
+/* Restore the compact original month picker; reduce only its text size. */
+.top .period-row #month{font-size:11.5px}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.1.1</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label aria-label="Choisir le mois"><input id="month" class="month-input" type="month"></label></div></header>
+<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.1.2</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label aria-label="Choisir le mois"><input id="month" class="month-input" type="month"></label></div></header>
 <div class="beta-sync-strip" aria-label="Connexion et foyer">
   <div class="beta-strip-status">
     <span id="beta-sync-indicator" role="status" aria-live="polite" data-sync-state="neutral">Connexion en cours…</span>
@@ -507,9 +503,9 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.1.1">
+<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.1.2">
  <div class="beta-gate-card">
-  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.1.1</strong><small>Multi-foyers • synchronisation privée</small></div></div>
+  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.1.2</strong><small>Multi-foyers • synchronisation privée</small></div></div>
   <p class="beta-gate-warn">Une anomalie de fonctionnement ? Merci de la signaler à la personne qui t’a partagé ÉquiComptes.</p>
   <p id="beta-gate-message" class="beta-gate-message" role="status" aria-live="polite">Préparation de la connexion…</p>
   <section id="beta-config-panel" hidden>
@@ -582,7 +578,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <button class="btn" data-v82-action="help">? Aide et suggestions</button>
 <button class="btn" data-v82-action="share">▦ Partager ÉquiComptes</button>
 <button class="btn" data-v82-action="banking">⇄ Changer de mode bancaire</button>
-</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.1.1 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
+</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.1.2 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
 <dialog id="v82-share" class="dialog" aria-labelledby="v82-share-title"><div class="dialog-inner">
 <div class="dialog-title"><h2 id="v82-share-title">Partager ÉquiComptes</h2><button class="close" data-v82-close="v82-share" aria-label="Fermer">×</button></div>
 <p class="note">Faites scanner ce QR code pour ouvrir l'application officielle et l'installer sur un téléphone.</p>
