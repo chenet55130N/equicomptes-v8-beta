@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <meta name="theme-color" content="#10233f">
-<meta name="application-name" content="ÉquiComptes V9.1.2">
+<meta name="application-name" content="ÉquiComptes V9.1.3">
 <meta name="apple-mobile-web-app-title" content="ÉquiComptes V9">
 <meta name="description" content="Répartition des salaires, échéanciers photo ou manuels, revenus complémentaires et remboursements à 50/50.">
-<title>ÉquiComptes V9.1.2 · Multi-foyers synchronisés</title>
+<title>ÉquiComptes V9.1.3 · Multi-foyers synchronisés</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-v9-192.png">
 <link rel="apple-touch-icon" href="./icon-v9-192.png">
@@ -344,14 +344,20 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 </style>
 <style id="equi-v91-debits">
 .debit-summary .debit-big{font-size:clamp(29px,7vw,42px);font-weight:800;line-height:1.2;color:var(--t-primary,var(--teal));margin:6px 0 16px;font-variant-numeric:tabular-nums}.debit-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.debit-metrics small,.debit-metrics strong{display:block}.debit-metrics strong{font-size:18px;margin-top:3px}.debit-summary progress{width:100%;height:12px;margin:12px 0 0;accent-color:var(--t-primary,var(--teal))}.debit-accounts{border-top:1px solid var(--t-line,var(--line));margin-top:12px;padding-top:6px}.debit-account{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}.debit-account span{min-width:0;overflow-wrap:anywhere}.debit-account strong{white-space:nowrap}.debit-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:start;padding:14px 0;border-bottom:1px solid var(--t-line,var(--line))}.debit-row:last-child{border-bottom:0}.debit-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--t-primary,var(--teal));margin:2px 0}.debit-row-name{font-weight:750;overflow-wrap:anywhere}.debit-row .note{margin:4px 0;font-size:12px}.debit-value{font-weight:750;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.debit-status{font-size:12px;font-weight:650;margin-top:4px}.debit-status.overdue{color:var(--red)}.debit-status.paid{color:var(--t-primary,var(--teal))}.debit-day{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin-top:8px}.debit-day input{width:70px;min-height:34px;padding:4px 6px}.debit-edit{display:block;margin:7px 0 0 auto;font-size:11px;padding:6px 8px;min-height:32px}.debit-row .debit-actual{font-size:12px;white-space:normal;margin-top:3px}.tabs .tab[data-tab=echeances]{min-width:0}.tabs .tab[data-tab=echeances] svg{width:19px;height:19px}.tabs .tab{min-width:0}@media(max-width:420px){.tabs .tab{font-size:10px;padding-left:1px;padding-right:1px}.tabs{gap:2px}.debit-row{gap:6px}.debit-value{font-size:13px}}@media(max-width:340px){.tabs .tab{font-size:9px}}
-</style><style id="equi-v912-month-layout">
-/* Restore the compact original month picker; reduce only its text size. */
-.top .period-row #month{font-size:11.5px}
+</style><style id="equi-v913-month-layout">
+/* A compact numeric face, backed by the unchanged native month picker. */
+.top .period-row>div{min-width:0}
+.top .period-row .month-compact{position:relative;display:block;flex:0 0 128px;max-width:45%;cursor:pointer}
+.top .period-row .month-compact-face{display:flex;align-items:center;justify-content:space-between;gap:6px;width:100%;padding:10px 10px;font-size:13px;line-height:1.2;white-space:nowrap;font-variant-numeric:tabular-nums;pointer-events:none}
+.top .period-row .month-compact-face::after{content:"";width:6px;height:6px;border-right:1px solid currentColor;border-bottom:1px solid currentColor;transform:rotate(45deg);margin:0 1px 3px 0;flex:none}
+.top .period-row #month{position:absolute;inset:0;width:100%;height:100%;min-width:0;max-width:none;opacity:0;cursor:pointer;margin:0}
+.top .period-row .month-compact:focus-within .month-compact-face{outline:2px solid #68bcca;outline-offset:2px}
+@media print{.top .period-row .month-compact{display:none!important}}
 </style>
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.1.2</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label aria-label="Choisir le mois"><input id="month" class="month-input" type="month"></label></div></header>
+<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.1.3</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label class="month-compact"><input id="month" class="month-input" type="month" aria-label="Choisir le mois"><span class="month-input month-compact-face" aria-hidden="true" id="month-numeric">—</span></label></div></header>
 <div class="beta-sync-strip" aria-label="Connexion et foyer">
   <div class="beta-strip-status">
     <span id="beta-sync-indicator" role="status" aria-live="polite" data-sync-state="neutral">Connexion en cours…</span>
@@ -503,9 +509,9 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.1.2">
+<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.1.3">
  <div class="beta-gate-card">
-  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.1.2</strong><small>Multi-foyers • synchronisation privée</small></div></div>
+  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.1.3</strong><small>Multi-foyers • synchronisation privée</small></div></div>
   <p class="beta-gate-warn">Une anomalie de fonctionnement ? Merci de la signaler à la personne qui t’a partagé ÉquiComptes.</p>
   <p id="beta-gate-message" class="beta-gate-message" role="status" aria-live="polite">Préparation de la connexion…</p>
   <section id="beta-config-panel" hidden>
@@ -578,7 +584,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <button class="btn" data-v82-action="help">? Aide et suggestions</button>
 <button class="btn" data-v82-action="share">▦ Partager ÉquiComptes</button>
 <button class="btn" data-v82-action="banking">⇄ Changer de mode bancaire</button>
-</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.1.2 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
+</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.1.3 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
 <dialog id="v82-share" class="dialog" aria-labelledby="v82-share-title"><div class="dialog-inner">
 <div class="dialog-title"><h2 id="v82-share-title">Partager ÉquiComptes</h2><button class="close" data-v82-close="v82-share" aria-label="Fermer">×</button></div>
 <p class="note">Faites scanner ce QR code pour ouvrir l'application officielle et l'installer sur un téléphone.</p>
@@ -1078,7 +1084,7 @@ function renderResults(){
  const totalResult=compute(),track=movementState(totalResult),r={...totalResult,netN:track.remaining.p1,netA:track.remaining.p2},has=r.s>0&&!r.payerReview?.length;
  by('total-income').textContent=fmt(r.s);
  by('ratio-text').textContent=has?`Personne 1 ${(r.pctN*100).toFixed(1).replace('.',',')} % · Personne 2 ${(r.pctA*100).toFixed(1).replace('.',',')} %`:'Répartition à calculer';
- by('period-label').textContent=labelMonth(state.month);by('month').value=state.month;
+ by('period-label').textContent=labelMonth(state.month);by('month').value=state.month;by('month-numeric').textContent=state.month.slice(5,7)+'/'+state.month.slice(0,4);
  by('percent-n').textContent=has?(r.pctN*100).toFixed(1).replace('.',',')+' %':'—';
  by('percent-a').textContent=has?(r.pctA*100).toFixed(1).replace('.',',')+' %':'—';
  by('split-n').style.width=(has?r.pctN*100:50)+'%';
@@ -1562,7 +1568,7 @@ by('expense-list').addEventListener('click',e=>{const b=e.target.closest('button
 by('settle-debts').addEventListener('click',settleDebts);by('settlement-list').addEventListener('click',e=>{const b=e.target.closest('button[data-undo-settlement]');if(b)undoSettlement(b.dataset.undoSettlement)});
 resetExpenseForm();
 
-for(const t of document.querySelectorAll('.tab'))t.addEventListener('click',()=>setTab(t.dataset.tab));by('go-charges').addEventListener('click',()=>setTab('charges'));by('go-calcul').addEventListener('click',()=>setTab('calcul'));by('month').addEventListener('change',e=>switchMonth(e.target.value));for(const [id,key] of [['salary-p1','salaryN'],['salary-p2','salaryA']]){by(id).value=state[key];by(id).addEventListener('input',e=>{if(window.EQUI_LAB_TEST&&labIsClosed(state.month)){e.target.value=state[key];toast('Mois historique en lecture seule');return}state[key]=e.target.value;state.monthlySalaries[state.month]={...state.monthlySalaries[state.month],n:state.salaryN,a:state.salaryA,bankN:state.bankN,bankA:state.bankA};persist();renderResults()});by(id).addEventListener('blur',e=>{if(window.EQUI_LAB_TEST&&labIsClosed(state.month)){e.target.value=state[key];return}if(e.target.value.trim()){state[key]=formatInput(parseMoney(e.target.value));e.target.value=state[key];state.monthlySalaries[state.month]={...state.monthlySalaries[state.month],n:state.salaryN,a:state.salaryA,bankN:state.bankN,bankA:state.bankA};persist();renderResults()}})}
+for(const t of document.querySelectorAll('.tab'))t.addEventListener('click',()=>setTab(t.dataset.tab));by('go-charges').addEventListener('click',()=>setTab('charges'));by('go-calcul').addEventListener('click',()=>setTab('calcul'));by('month').addEventListener('change',e=>switchMonth(e.target.value));by('month').addEventListener('click',e=>{if(typeof e.currentTarget.showPicker==='function'){try{e.currentTarget.showPicker();e.preventDefault()}catch{}}});for(const [id,key] of [['salary-p1','salaryN'],['salary-p2','salaryA']]){by(id).value=state[key];by(id).addEventListener('input',e=>{if(window.EQUI_LAB_TEST&&labIsClosed(state.month)){e.target.value=state[key];toast('Mois historique en lecture seule');return}state[key]=e.target.value;state.monthlySalaries[state.month]={...state.monthlySalaries[state.month],n:state.salaryN,a:state.salaryA,bankN:state.bankN,bankA:state.bankA};persist();renderResults()});by(id).addEventListener('blur',e=>{if(window.EQUI_LAB_TEST&&labIsClosed(state.month)){e.target.value=state[key];return}if(e.target.value.trim()){state[key]=formatInput(parseMoney(e.target.value));e.target.value=state[key];state.monthlySalaries[state.month]={...state.monthlySalaries[state.month],n:state.salaryN,a:state.salaryA,bankN:state.bankN,bankA:state.bankA};persist();renderResults()}})}
 for(const [id,key] of [['salary-bank-p1','bankN'],['salary-bank-p2','bankA']]){
  by(id).value=normalizeBank(state[key]);
  by(id).addEventListener('change',e=>{if(window.EQUI_LAB_TEST&&labIsClosed(state.month)){e.target.value=state[key];toast('Mois historique en lecture seule');return}state[key]=normalizeBank(e.target.value);state.monthlySalaries[state.month]={...state.monthlySalaries[state.month],n:state.salaryN,a:state.salaryA,bankN:state.bankN,bankA:state.bankA};persist();renderResults()});
@@ -1763,7 +1769,7 @@ for(const fn of ['renderThemeChart','renderResults','renderCharges','renderIncom
 function betaRefresh(){
  const v=salariesForMonth(state.month);
  state.salaryN=v.n;state.salaryA=v.a;state.bankN=normalizeBank(v.bankN);state.bankA=normalizeBank(v.bankA);
- by('month').value=state.month;by('period-label').textContent=labelMonth(state.month);
+ by('month').value=state.month;by('month-numeric').textContent=state.month.slice(5,7)+'/'+state.month.slice(0,4);by('period-label').textContent=labelMonth(state.month);
  by('salary-p1').value=state.salaryN;by('salary-p2').value=state.salaryA;
  by('salary-bank-p1').value=state.bankN;by('salary-bank-p2').value=state.bankA;
  applyTheme();renderIncome();renderCharges();renderHistory();renderDebts();
@@ -2193,7 +2199,7 @@ function labRenderSeparateResults(){
  labUpdateTop();
  by('total-income').textContent=fmt(r.s);
  by('ratio-text').textContent=has?'Répartition des dépenses : '+(100*r.pctN).toFixed(1).replace('.',',')+' % / '+(100*r.pctA).toFixed(1).replace('.',',')+' %':'Renseigner les deux salaires';
- by('period-label').textContent=labelMonth(state.month);by('month').value=state.month;
+ by('period-label').textContent=labelMonth(state.month);by('month').value=state.month;by('month-numeric').textContent=state.month.slice(5,7)+'/'+state.month.slice(0,4);
  by('percent-n').textContent=has?(r.pctN*100).toFixed(1).replace('.',',')+' %':'—';
  by('percent-a').textContent=has?(r.pctA*100).toFixed(1).replace('.',',')+' %':'—';
  by('split-n').style.width=(has?r.pctN*100:50)+'%';
