@@ -1,5 +1,5 @@
-// ÉquiComptes V9.1.0 — cache PWA officiel, identité et icônes Android actualisées.
-const CACHE='equi-v9-1-0-echeances-20261212';
+// ÉquiComptes V9.1.1 — cache PWA officiel, identité et icônes Android actualisées.
+const CACHE='equi-v9-1-1-month-layout-20261212';
 const APP_FILES=['./','./index.html','./manifest.webmanifest','./service-worker.js','./themes-v9.css?v=1','./themes-v9.js?v=1','./sync-v8.js?v=9.0.6','./firebase-config.json','./icon-v9-192.png','./icon-v9-512.png'];
 const FIREBASE_SDK='https://www.gstatic.com/firebasejs/13.2.0/';
 self.addEventListener('install',evt=>{
