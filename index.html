@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <meta name="theme-color" content="#10233f">
-<meta name="application-name" content="ÉquiComptes V9.0.6">
+<meta name="application-name" content="ÉquiComptes V9.1.0">
 <meta name="apple-mobile-web-app-title" content="ÉquiComptes V9">
 <meta name="description" content="Répartition des salaires, échéanciers photo ou manuels, revenus complémentaires et remboursements à 50/50.">
-<title>ÉquiComptes V9.0.6 · Multi-foyers synchronisés</title>
+<title>ÉquiComptes V9.1.0 · Multi-foyers synchronisés</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-v9-192.png">
 <link rel="apple-touch-icon" href="./icon-v9-192.png">
@@ -342,10 +342,12 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <style id="equi-v901-charge-fix">
 .charge-error{margin:14px 0;padding:13px 15px;border:1px solid #dc8b9d;border-radius:12px;background:#44252f;color:#fff0f2;font-size:13px;font-weight:650;line-height:1.5}
 </style>
-</head>
+<style id="equi-v91-debits">
+.debit-summary .debit-big{font-size:clamp(29px,7vw,42px);font-weight:800;line-height:1.2;color:var(--t-primary,var(--teal));margin:6px 0 16px;font-variant-numeric:tabular-nums}.debit-metrics{display:grid;grid-template-columns:1fr 1fr;gap:12px}.debit-metrics small,.debit-metrics strong{display:block}.debit-metrics strong{font-size:18px;margin-top:3px}.debit-summary progress{width:100%;height:12px;margin:12px 0 0;accent-color:var(--t-primary,var(--teal))}.debit-accounts{border-top:1px solid var(--t-line,var(--line));margin-top:12px;padding-top:6px}.debit-account{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:8px 0}.debit-account span{min-width:0;overflow-wrap:anywhere}.debit-account strong{white-space:nowrap}.debit-row{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:9px;align-items:start;padding:14px 0;border-bottom:1px solid var(--t-line,var(--line))}.debit-row:last-child{border-bottom:0}.debit-row input[type=checkbox]{width:22px;height:22px;accent-color:var(--t-primary,var(--teal));margin:2px 0}.debit-row-name{font-weight:750;overflow-wrap:anywhere}.debit-row .note{margin:4px 0;font-size:12px}.debit-value{font-weight:750;text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.debit-status{font-size:12px;font-weight:650;margin-top:4px}.debit-status.overdue{color:var(--red)}.debit-status.paid{color:var(--t-primary,var(--teal))}.debit-day{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:12px;margin-top:8px}.debit-day input{width:70px;min-height:34px;padding:4px 6px}.debit-edit{display:block;margin:7px 0 0 auto;font-size:11px;padding:6px 8px;min-height:32px}.debit-row .debit-actual{font-size:12px;white-space:normal;margin-top:3px}.tabs .tab[data-tab=echeances]{min-width:0}.tabs .tab[data-tab=echeances] svg{width:19px;height:19px}.tabs .tab{min-width:0}@media(max-width:420px){.tabs .tab{font-size:10px;padding-left:1px;padding-right:1px}.tabs{gap:2px}.debit-row{gap:6px}.debit-value{font-size:13px}}@media(max-width:340px){.tabs .tab{font-size:9px}}
+</style></head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.0.6</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label aria-label="Choisir le mois"><input id="month" class="month-input" type="month"></label></div></header>
+<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.1.0</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label aria-label="Choisir le mois"><input id="month" class="month-input" type="month"></label></div></header>
 <div class="beta-sync-strip" aria-label="Connexion et foyer">
   <div class="beta-strip-status">
     <span id="beta-sync-indicator" role="status" aria-live="polite" data-sync-state="neutral">Connexion en cours…</span>
@@ -364,7 +366,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
     <button type="button" id="v8-delete-account-open" class="v8-danger-account" aria-label="Supprimer définitivement mon compte">Supprimer mon compte…</button>
   </div>
 </div>
-<nav class="tabs-wrap" aria-label="Navigation"><div class="tabs"><button class="tab" data-tab="calcul" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h1m6 0h1m-8 4h1m6 0h1m-8 3h1m6 0h1"/></svg><span>Calcul</span></button><button class="tab" data-tab="charges" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>Charges</span></button><button class="tab" data-tab="partage" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg><span>Avances</span></button><button class="tab" data-tab="historique" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2"/></svg><span>Historique</span></button></div></nav>
+<nav class="tabs-wrap" aria-label="Navigation"><div class="tabs"><button class="tab" data-tab="calcul" aria-selected="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="18" rx="3"/><path d="M8 7h8M8 11h1m6 0h1m-8 4h1m6 0h1m-8 3h1m6 0h1"/></svg><span>Calcul</span></button><button class="tab" data-tab="charges" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2V3Z"/><path d="M9 7h6M9 11h6M9 15h4"/></svg><span>Charges</span></button><button class="tab" data-tab="echeances" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18m-14 5 3 3 6-6"/></svg><span>Échéances</span></button><button class="tab" data-tab="partage" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></svg><span>Avances</span></button><button class="tab" data-tab="historique" aria-selected="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6M12 7v5l3 2"/></svg><span>Historique</span></button></div></nav>
 <main class="main">
 <section id="pane-calcul" class="pane active">
 <div class="section-top"><h2>Vos revenus</h2><span class="hint" id="v9-salary-hint">Compte de réception au choix pour chaque salaire</span></div>
@@ -379,9 +381,16 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <div id="income-totals" class="v82-destinations"></div>
 <p class="note" id="v9-income-footer">Les sommes à reverser sont intégrées aux virements calculés. Ces versements ne changent pas le prorata des salaires.</p></div>
 <div class="section-top"><h2>Charges retenues</h2><span id="count-selected" class="hint">—</span></div><div class="card"><div class="breakdown"><div class="metric"><span>Communes</span><strong id="common-total">0 €</strong></div><div class="metric"><span>Perso Personne 1</span><strong id="personal-n-total">0 €</strong></div><div class="metric"><span>Perso Personne 2</span><strong id="personal-a-total">0 €</strong></div></div><div class="small-transfer" style="margin-top:14px"><span>À réserver pour les charges</span><strong id="all-total">0 €</strong></div><div class="btnbar"><button class="btn secondary wide" id="go-charges">☷ Choisir et ajuster les charges</button></div></div>
-<div class="card" id="monthly-movements"></div><div class="debt-quick" aria-label="Remboursements personnels"><div class="mini-title">↔ Dépenses communes payées personnellement</div><div class="debt-quick-row"><div class="debt-quick-result" id="debt-quick-result">Aucun remboursement en attente</div><button type="button" class="btn tiny" id="go-partage">Ouvrir ↗</button></div></div>
+<div class="card" id="debit-dashboard"><div class="mini-title">Suivi des prélèvements</div><div class="small-transfer"><span>Reste à prélever</span><strong id="debit-dashboard-amount">—</strong></div><p class="note" id="debit-dashboard-note"></p><button class="btn secondary wide" type="button" id="debit-go">Voir les échéances</button></div><div class="card" id="monthly-movements"></div><div class="debt-quick" aria-label="Remboursements personnels"><div class="mini-title">↔ Dépenses communes payées personnellement</div><div class="debt-quick-row"><div class="debt-quick-result" id="debt-quick-result">Aucun remboursement en attente</div><button type="button" class="btn tiny" id="go-partage">Ouvrir ↗</button></div></div>
 <div class="btnbar"><button class="btn primary" id="save-month">✓ Enregistrer ce mois</button><button class="btn" id="copy-result">▤ Copier les virements</button></div><p class="note" id="month-archive-note" hidden></p><p class="footnote" id="v9-calcul-footer">La répartition des charges communes se base sur les salaires, qu’ils arrivent sur le compte joint ou sur les comptes personnels. Les revenus complémentaires déclarés arrivent sur le joint et sont attribués à leur bénéficiaire. Aucun virement bancaire n’est effectué par cette application.</p>
 </section>
+<section id="pane-echeances" class="pane">
+<div class="section-top"><h2>Échéances du mois</h2><span class="hint" id="debit-period"></span></div>
+<div class="card debit-summary"><div class="mini-title">Reste à prélever</div><div class="debit-big" id="debit-remaining">—</div>
+<div class="debit-metrics"><div><small>Charges prévues</small><strong id="debit-total">—</strong></div><div><small>Déjà prélevé (réel)</small><strong id="debit-paid">—</strong></div></div>
+<progress id="debit-progress" value="0" max="1" aria-label="Progression des prélèvements"></progress>
+<p class="note" id="debit-count"></p><p class="note" id="debit-difference" hidden></p><div id="debit-accounts" class="debit-accounts"></div></div>
+<div class="card"><p class="note">Coche uniquement les prélèvements effectivement constatés sur le compte. Le jour théorique se règle dans la fiche de charge ou directement ci-dessous. Le pointage ne modifie ni les charges ni les virements calculés.</p><label class="field-label" for="debit-filter">Afficher</label><select id="debit-filter"><option value="all">Toutes les échéances</option><option value="pending">À prélever</option><option value="paid">Validées</option></select><p class="note" id="debit-month-note" hidden></p><div id="debit-list"></div></div></section>
 <section id="pane-charges" class="pane">
 <div class="section-top"><h2>Charges du mois</h2><button id="add-charge-top" class="btn primary tiny">＋ Ajouter</button></div>
 <div class="disclaimer">Les montants suivent automatiquement le calendrier de chaque charge. La case et le montant dans la liste modifient <strong>uniquement le mois affiché</strong> ; touche ✎ pour programmer les autres mois.</div>
@@ -414,7 +423,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
   <p class="footnote">Les données sont conservées sur cet appareil et synchronisées avec le foyer sélectionné lorsque la connexion est disponible. Pense à exporter régulièrement une sauvegarde dans l'onglet Historique.</p>
 </section>
 </main></div>
-<dialog id="charge-dialog" class="dialog schedule-dialog" aria-labelledby="dialog-title"><form id="charge-form" class="dialog-inner">
+<dialog id="debit-dialog" class="dialog" aria-labelledby="debit-dialog-title"><form id="debit-form" class="dialog-inner"><div class="dialog-title"><div><div class="theme-eyebrow">POINTAGE BANCAIRE</div><h2 id="debit-dialog-title">Prélèvement réel</h2></div><button type="button" class="close" id="debit-close" aria-label="Fermer">×</button></div><p class="note" id="debit-dialog-name"></p><div class="formline"><label for="debit-real-date">Date réelle</label><input id="debit-real-date" type="date" required></div><div class="formline"><label for="debit-real-amount">Montant réellement prélevé (€)</label><input id="debit-real-amount" type="text" inputmode="decimal" required></div><p class="note" id="debit-error" role="alert" hidden></p><div class="btnbar"><button type="button" class="btn" id="debit-cancel">Annuler</button><button type="submit" class="btn primary">Enregistrer le prélèvement</button></div></form></dialog><dialog id="charge-dialog" class="dialog schedule-dialog" aria-labelledby="dialog-title"><form id="charge-form" class="dialog-inner">
 <div class="dialog-title"><div><div class="theme-eyebrow">FICHE DE CHARGE</div><h2 id="dialog-title">Programmer une charge</h2></div><button type="button" class="close" id="close-dialog" aria-label="Fermer">×</button></div>
 <div class="schedule-fields">
 <div class="formline wide"><label for="charge-name">Nom de la charge</label><input id="charge-name" maxlength="90" required placeholder="Ex. Assurance logement"></div>
@@ -429,7 +438,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <div class="lab-payer-item" id="lab-charge-separate-wrap" hidden><label for="lab-charge-payer-separate">Compte personnel payeur</label>
 <select id="lab-charge-payer-separate"><option value="">À définir…</option><option value="p1">Compte personnel de Personne 1</option><option value="p2">Compte personnel de Personne 2</option></select></div></div>
 <div class="formline" style="margin-top:12px"><label for="lab-charge-effective">Appliquer les changements à partir du mois</label><input id="lab-charge-effective" type="month" required><p class="micro-note">Choisis librement une période future : les échéances antérieures et les résultats déjà validés restent préservés.</p></div><p class="micro-note" id="lab-charge-payer-help"></p></div>
-<div class="formline wide"><label class="default-active"><input id="charge-enabled-default" type="checkbox" checked><span>Charge activée par défaut aux échéances programmées</span></label></div>
+<div class="formline wide"><label for="charge-debit-day">Jour théorique de prélèvement (facultatif)</label><input id="charge-debit-day" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="Ex. 15"><p class="micro-note">Si le mois est plus court, le dernier jour est retenu. Sans jour renseigné, la charge reste dans le suivi.</p></div><div class="formline wide"><label class="default-active"><input id="charge-enabled-default" type="checkbox" checked><span>Charge activée par défaut aux échéances programmées</span></label></div>
 <div class="formline wide"><label for="schedule-type">Fréquence des prélèvements</label><select id="schedule-type"><option value="monthly">Tous les mois (12/12)</option><option value="ten">Mois sélectionnés (ex. 10/12)</option><option value="quarterly">Trimestrielle (tous les 3 mois)</option><option value="annual">Annuelle (1 mois par an)</option><option value="custom">Échéancier personnalisé (montants par mois)</option></select></div>
 <div class="formline"><label for="schedule-start">Début (facultatif)</label><input id="schedule-start" type="month"></div><div class="formline"><label for="schedule-end">Fin (facultative)</label><input id="schedule-end" type="month"></div>
 <div class="formline wide schedule-month-picker hidden" id="schedule-month-picker"><label>Mois habituels de prélèvement (choisis librement)</label><div class="month-picks" id="schedule-months"></div><p class="micro-note" id="chosen-months-count"></p></div>
@@ -490,9 +499,9 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.0.6">
+<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.1.0">
  <div class="beta-gate-card">
-  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.0.6</strong><small>Multi-foyers • synchronisation privée</small></div></div>
+  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.1.0</strong><small>Multi-foyers • synchronisation privée</small></div></div>
   <p class="beta-gate-warn">Une anomalie de fonctionnement ? Merci de la signaler à la personne qui t’a partagé ÉquiComptes.</p>
   <p id="beta-gate-message" class="beta-gate-message" role="status" aria-live="polite">Préparation de la connexion…</p>
   <section id="beta-config-panel" hidden>
@@ -565,7 +574,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <button class="btn" data-v82-action="help">? Aide et suggestions</button>
 <button class="btn" data-v82-action="share">▦ Partager ÉquiComptes</button>
 <button class="btn" data-v82-action="banking">⇄ Changer de mode bancaire</button>
-</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.0.6 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
+</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.1.0 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
 <dialog id="v82-share" class="dialog" aria-labelledby="v82-share-title"><div class="dialog-inner">
 <div class="dialog-title"><h2 id="v82-share-title">Partager ÉquiComptes</h2><button class="close" data-v82-close="v82-share" aria-label="Fermer">×</button></div>
 <p class="note">Faites scanner ce QR code pour ouvrir l'application officielle et l'installer sur un téléphone.</p>
@@ -975,7 +984,91 @@ function renderThemeChart(r){
  }
 }
 
+
+/* V9.1 — suivi bancaire indépendant des calculs. Données dans le bloc foyer existant. */
+function debitStore(){const s=state.lab?.debitTracking;return s&&typeof s==='object'?s:{}}
+function debitKey(id){return 'c:'+encodeURIComponent(String(id))}
+function debitDayValue(v){const n=Number(v);return Number.isInteger(n)&&n>=1&&n<=31?n:null}
+function debitDayAt(id,month){const rows=debitStore().days?.[debitKey(id)];let day=null;if(Array.isArray(rows))for(const r of rows.filter(r=>validMonth(r?.from)&&r.from<=month).sort((a,b)=>a.from.localeCompare(b.from)))day=debitDayValue(r.day);return day}
+function debitWithDay(id,month,day){const old=debitStore(),key=debitKey(id);day=debitDayValue(day);if(debitDayAt(id,month)===day)return old;const rows=Array.isArray(old.days?.[key])?old.days[key]:[];return {...old,days:{...old.days,[key]:[...rows.filter(r=>r.from!==month),{from:month,day}].sort((a,b)=>a.from.localeCompare(b.from))}}}
+function debitDueDate(month,day){if(!debitDayValue(day))return '';const [y,m]=month.split('-').map(Number);return month+'-'+String(Math.min(day,new Date(y,m,0).getDate())).padStart(2,'0')}
+function debitDateLabel(date){return date?date.split('-').reverse().join('/'):'Jour non renseigné'}
+function debitAccountLabel(a){return a==='joint'?'Compte joint':a==='p1'?'Compte de '+personName('p1'):a==='p2'?'Compte de '+personName('p2'):'Compte à définir'}
+function debitRecords(month){return debitStore().payments?.[month]||{}}
+function debitRows(month){
+ const records=debitRecords(month),mode=labModeAt(month),rows=[];
+ for(const ch of labMonthCharges(month)){
+  const amount=effectiveCharge(ch,month).amount,rec=records[debitKey(ch.id)];
+  if(!amount&&!rec)continue;
+  const account=labPayerAmbiguous(ch.id,mode,month)?'':labPayer(ch.id,mode,month);
+  rows.push({id:ch.id,name:ch.name,amount:amount||safeCents(rec?.planned),account,day:debitDayAt(ch.id,month),rec});
+ }
+ for(const rec of Object.values(records))if(rec&&typeof rec.id==='string'&&!rows.some(r=>r.id===rec.id))rows.push({id:rec.id,name:rec.name||'Charge ancienne',amount:safeCents(rec.planned),account:rec.account||'',day:debitDayValue(rec.day),rec});
+ return rows.sort((a,b)=>(a.day||32)-(b.day||32)||a.name.localeCompare(b.name,'fr'));
+}
+function debitTotals(rows){return rows.reduce((t,r)=>{t.total+=r.amount;if(r.rec){t.paid+=safeCents(r.rec.amount);t.confirmed+=r.amount;t.count++}else{t.remaining+=r.amount;const a=['joint','p1','p2'].includes(r.account)?r.account:'unknown';t.accounts[a]=(t.accounts[a]||0)+r.amount}return t},{total:0,paid:0,confirmed:0,count:0,remaining:0,accounts:{}})}
+function renderDebitTracking(){
+ if(!state.lab||!by('debit-list'))return;
+ const month=state.month,now=todayLocal(),rows=debitRows(month),t=debitTotals(rows),future=month>now.slice(0,7),past=month<now.slice(0,7);
+ by('debit-dashboard-amount').textContent=fmt(t.remaining);
+ by('debit-dashboard-note').textContent=t.count+' / '+rows.length+' prélèvements validés · '+labelMonth(month);
+ by('debit-period').textContent=labelMonth(month);by('debit-remaining').textContent=fmt(t.remaining);by('debit-total').textContent=fmt(t.total);by('debit-paid').textContent=fmt(t.paid);
+ by('debit-progress').max=Math.max(1,t.total);by('debit-progress').value=t.confirmed;
+ by('debit-count').textContent=t.count+' charge(s) validée(s) sur '+rows.length+' · '+rows.filter(r=>!r.day).length+' jour(s) à renseigner';
+ const diff=t.paid-t.confirmed;by('debit-difference').hidden=!diff;by('debit-difference').textContent='Écart réel / prévu des prélèvements validés : '+(diff>0?'+':'')+fmt(diff);
+ const accounts=labModeAt(month)==='joint'?['joint','p1','p2']:['p1','p2'];if(t.accounts.unknown)accounts.push('unknown');
+ by('debit-accounts').innerHTML='<div class="mini-title">Reste à prélever par compte</div>'+accounts.map(a=>'<div class="debit-account"><span>'+esc(debitAccountLabel(a))+'</span><strong>'+fmt(t.accounts[a]||0)+'</strong></div>').join('');
+ const hint=by('debit-month-note');hint.hidden=!(past||future);hint.textContent=future?'Mois à venir : prévisions uniquement. Les validations seront possibles à partir de ce mois.':'Mois passé : les charges archivées sont conservées. Les validations manquantes ne signifient pas que le prélèvement n’a pas eu lieu.';
+ const filter=by('debit-filter').value,list=rows.filter(r=>filter==='all'||(filter==='paid'?!!r.rec:!r.rec));
+ by('debit-list').innerHTML=list.length?list.map(r=>{
+  const due=debitDueDate(month,r.day),late=!r.rec&&due&&due<now,account=r.rec?.account??r.account;
+  return '<div class="debit-row"><input type="checkbox" data-debit-check="'+esc(r.id)+'" aria-label="Prélèvement validé : '+esc(r.name)+'" '+(r.rec?'checked ':'')+(future?'disabled':'')+'><div><div class="debit-row-name">'+esc(r.name)+'</div><p class="note">'+esc(debitAccountLabel(account))+' · '+esc(debitDateLabel(due))+'</p><div class="debit-status '+(r.rec?'paid':late?'overdue':'')+'">'+(r.rec?'Validé le '+esc(debitDateLabel(r.rec.date)):late?'Échéance dépassée':!due?'Jour à définir':due===now?'Prévu aujourd’hui':'À venir')+'</div><label class="debit-day">Jour théorique <input type="number" min="1" max="31" step="1" inputmode="numeric" data-debit-day="'+esc(r.id)+'" aria-label="Jour théorique de '+esc(r.name)+'" placeholder="—" value="'+(r.day||'')+'" '+(past?'disabled':'')+'></label></div><div class="debit-value">'+fmt(r.amount)+(r.rec?'<div class="debit-actual">Réel : '+fmt(safeCents(r.rec.amount))+'</div>':'')+(!future?'<button type="button" class="btn debit-edit" data-debit-edit="'+esc(r.id)+'">'+(r.rec?'Modifier':'Pointer')+'</button>':'')+'</div></div>';
+ }).join(''):'<p class="empty">Aucune échéance dans cette sélection.</p>';
+}
+function debitSave(next){const old=state.lab.debitTracking;state.lab.debitTracking=next;if(!persist()){if(old===undefined)delete state.lab.debitTracking;else state.lab.debitTracking=old;renderDebitTracking();return false}renderDebitTracking();return true}
+function debitSetPayment(month,id,record){
+ const old=debitStore(),payments={...old.payments},rows={...debitRecords(month)},key=debitKey(id);
+ if(record)rows[key]=record;else delete rows[key];
+ payments[month]=rows;return debitSave({...old,payments});
+}
+function debitOpenPayment(row,month){
+ const dlg=by('debit-dialog');dlg.dataset.month=month;dlg.dataset.charge=row.id;
+ by('debit-dialog-name').textContent=row.name+' · '+labelMonth(month);
+ by('debit-real-date').max=todayLocal();by('debit-real-date').value=row.rec?.date|| (month===monthNow()?todayLocal():debitDueDate(month,row.day)||month+'-01');
+ by('debit-real-amount').value=formatInput(row.rec?safeCents(row.rec.amount):row.amount);
+ by('debit-error').hidden=true;dlg.showModal();
+}
+function debitWire(){
+ by('debit-go').onclick=()=>setTab('echeances');by('debit-filter').onchange=renderDebitTracking;
+ by('debit-close').onclick=by('debit-cancel').onclick=()=>by('debit-dialog').close();
+ by('debit-list').addEventListener('change',e=>{
+  const el=e.target,month=state.month;
+  if(el.hasAttribute('data-debit-day')){
+   if(month<monthNow())return;
+   const val=el.value.trim(),day=debitDayValue(val);
+   if(val&&!day){toast('Choisis un jour de 1 à 31.');renderDebitTracking();return}
+   if(debitSave(debitWithDay(el.dataset.debitDay,month,day)))toast('Jour théorique enregistré');return;
+  }
+  if(!el.hasAttribute('data-debit-check')||month>monthNow())return;
+  const id=el.dataset.debitCheck,row=debitRows(month).find(r=>r.id===id);if(!row)return;
+  if(el.checked){
+   if(month!==monthNow()){el.checked=false;debitOpenPayment(row,month);return}
+   if(debitSetPayment(month,id,{id,name:row.name,planned:row.amount,amount:row.amount,day:row.day,date:todayLocal(),account:row.account}))toast('Prélèvement validé');
+  }else if(debitSetPayment(month,id,null))toast('Validation annulée');
+ });
+ by('debit-list').addEventListener('click',e=>{const b=e.target.closest('[data-debit-edit]');if(!b||state.month>monthNow())return;const row=debitRows(state.month).find(r=>r.id===b.dataset.debitEdit);if(row)debitOpenPayment(row,state.month)});
+ by('debit-form').addEventListener('submit',e=>{
+  e.preventDefault();const dlg=by('debit-dialog'),month=dlg.dataset.month,id=dlg.dataset.charge,row=debitRows(month).find(r=>r.id===id);
+  const raw=by('debit-real-amount').value.trim().replace(/\s/g,''),date=by('debit-real-date').value,amount=parseMoney(raw);
+  if(!row||month>monthNow()||!/^\d+(?:[.,]\d{1,2})?$/.test(raw)||amount<=0||amount>100000000||!date||date>todayLocal()){
+   by('debit-error').textContent='Indique un montant positif et une date réelle non future.';by('debit-error').hidden=false;return;
+  }
+  if(debitSetPayment(month,id,{id,name:row.name,planned:row.amount,amount,day:row.day,date,account:row.rec?.account??row.account})){dlg.close();toast('Prélèvement enregistré')}
+ });
+}
+
 function renderResults(){
+ renderDebitTracking();
  if(window.EQUI_LAB_TEST&&labModeAt(state.month)==='separate')return labRenderSeparateResults();
  if(window.EQUI_LAB_TEST)labUpdateTop();
  const totalResult=compute(),track=movementState(totalResult),r={...totalResult,netN:track.remaining.p1,netA:track.remaining.p2},has=r.s>0&&!r.payerReview?.length;
@@ -1107,7 +1200,7 @@ function renderAnnualOverview(){
  by('annual-total').innerHTML=`<span>Charges prévues sur ${year}</span><strong>${fmt(total)}</strong>`;
 }
 
-function setTab(tab){currentTab=tab;for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-selected',String(t.dataset.tab===tab));for(const pane of document.querySelectorAll('.pane'))pane.classList.toggle('active',pane.id==='pane-'+tab);if(tab==='charges')renderCharges();if(tab==='historique')renderHistory();if(tab==='partage')renderDebts();window.scrollTo({top:0,behavior:'smooth'})}
+function setTab(tab){currentTab=tab;for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-selected',String(t.dataset.tab===tab));for(const pane of document.querySelectorAll('.pane'))pane.classList.toggle('active',pane.id==='pane-'+tab);if(tab==='charges')renderCharges();if(tab==='echeances')renderDebitTracking();if(tab==='historique')renderHistory();if(tab==='partage')renderDebts();window.scrollTo({top:0,behavior:'smooth'})}
 function toast(s){const el=by('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3300)}
 let chargeDraft=null,scheduleYear=Number(state.month.slice(0,4));
 function readChargeDraftFields(){
@@ -1145,6 +1238,7 @@ function scheduleRender(){
 function chargeFillForm(ch){
  by('charge-name').value=ch.name;by('charge-amount').value=ch.id?formatInput(ch.amount):'';
  by('charge-owner').value=ch.owner;by('charge-enabled-default').checked=ch.enabled!==false;
+ by('charge-debit-day').value=debitDayAt(ch.id,by('lab-charge-effective').value||state.month)||'';
  by('schedule-type').value=ch.schedule.type;by('schedule-start').value=ch.schedule.start;
  by('schedule-end').value=ch.schedule.end;by('schedule-anchor').value=ch.schedule.anchor;
  scheduleRender();
@@ -1229,6 +1323,10 @@ function processCharge(ev){
  const error=chargeProtection(from,existing,nextCharge,payerChanges);
  if(error){chargeError(error);return}
  const original=state.charges,oldTimeline=state.lab.payerChanges[mode][id];
+ const oldDebitTracking=state.lab.debitTracking;
+ const rawDay=by('charge-debit-day').value.trim(),day=debitDayValue(rawDay);
+ if(rawDay&&!day){chargeError('Choisis un jour de prélèvement de 1 à 31.');return}
+ if(day!==debitDayAt(id,from))state.lab.debitTracking=debitWithDay(id,from,day);
  const oldPrep=state.lab.payerPreparation?JSON.parse(JSON.stringify(state.lab.payerPreparation)):null;
  const oldPending=state.lab.pending?JSON.parse(JSON.stringify(state.lab.pending)):null;
  state.charges=[...original];
@@ -1238,6 +1336,7 @@ function processCharge(ev){
  if(mode==='joint'&&from===labNextMonth(current)&&personal!==labFuturePayer(id,from))labPreparePayer(id,from,personal);
  if(!persist()){
   state.charges=original;
+  if(oldDebitTracking===undefined)delete state.lab.debitTracking;else state.lab.debitTracking=oldDebitTracking;
   if(oldTimeline)state.lab.payerChanges[mode][id]=oldTimeline;else delete state.lab.payerChanges[mode][id];
   if(oldPrep)state.lab.payerPreparation=oldPrep;else delete state.lab.payerPreparation;
   state.lab.pending=oldPending;chargeError('Stockage local plein ou indisponible. Libère de l’espace puis réessaie.');return;
@@ -2265,7 +2364,7 @@ document.addEventListener('click',event=>{
 // Version V9.0 publiée : aucun bandeau de prépublication dans le calcul.
 // Par défaut, les foyers existants restent en mode joint.
 
-applyPeopleLabels();applyTheme();renderCharges();renderIncome();
+debitWire();applyPeopleLabels();applyTheme();renderCharges();renderIncome();
 })();
 </script>
 
