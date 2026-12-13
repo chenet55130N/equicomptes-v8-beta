@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <meta name="theme-color" content="#10233f">
-<meta name="application-name" content="ÉquiComptes V9.1.3">
+<meta name="application-name" content="ÉquiComptes V9.1.4">
 <meta name="apple-mobile-web-app-title" content="ÉquiComptes V9">
 <meta name="description" content="Répartition des salaires, échéanciers photo ou manuels, revenus complémentaires et remboursements à 50/50.">
-<title>ÉquiComptes V9.1.3 · Multi-foyers synchronisés</title>
+<title>ÉquiComptes V9.1.4 · Multi-foyers synchronisés</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-v9-192.png">
 <link rel="apple-touch-icon" href="./icon-v9-192.png">
@@ -277,6 +277,7 @@ html[data-theme="studio"] .top{background:linear-gradient(120deg,#1d293e,#334a69
 @media print{.beta-gate,.beta-sync-strip{display:none!important}}
 
 .privacy-field{display:none!important}.amounts-masked #ocr-preview-wrap,.amounts-masked #ocr-text,.amounts-masked .ocr-source{display:none!important}.privacy-cover{display:inline-block;padding:12px;font-weight:700;font-size:1.1em}.brand{flex-wrap:wrap}#privacy-toggle{color:inherit;background:transparent;border:1px solid currentColor;width:46px;height:46px;min-width:46px;padding:10px;display:inline-flex;align-items:center;justify-content:center}#v82-open-menu{margin-left:0}
+[hidden]{display:none!important} #charge-info{flex:0 0 auto;font-size:20px;line-height:1;padding:8px} #schedule-prefill summary{cursor:pointer} #schedule-prefill .month-picks{margin:8px 0} #charge-info-panel p{margin:7px 0 0}
 </style>
 <style>/* V8.3 — utiliser les couleurs du thème courant. */
 [hidden]{display:none!important}
@@ -357,7 +358,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.1.3</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label class="month-compact"><input id="month" class="month-input" type="month" aria-label="Choisir le mois"><span class="month-input month-compact-face" aria-hidden="true" id="month-numeric">—</span></label></div></header>
+<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.1.4</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label class="month-compact"><input id="month" class="month-input" type="month" aria-label="Choisir le mois"><span class="month-input month-compact-face" aria-hidden="true" id="month-numeric">—</span></label></div></header>
 <div class="beta-sync-strip" aria-label="Connexion et foyer">
   <div class="beta-strip-status">
     <span id="beta-sync-indicator" role="status" aria-live="polite" data-sync-state="neutral">Connexion en cours…</span>
@@ -434,10 +435,10 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 </section>
 </main></div>
 <dialog id="debit-dialog" class="dialog" aria-labelledby="debit-dialog-title"><form id="debit-form" class="dialog-inner"><div class="dialog-title"><div><div class="theme-eyebrow">POINTAGE BANCAIRE</div><h2 id="debit-dialog-title">Prélèvement réel</h2></div><button type="button" class="close" id="debit-close" aria-label="Fermer">×</button></div><p class="note" id="debit-dialog-name"></p><div class="formline"><label for="debit-real-date">Date réelle</label><input id="debit-real-date" type="date" required></div><div class="formline"><label for="debit-real-amount">Montant réellement prélevé (€)</label><input id="debit-real-amount" type="text" inputmode="decimal" required></div><p class="note" id="debit-error" role="alert" hidden></p><div class="btnbar"><button type="button" class="btn" id="debit-cancel">Annuler</button><button type="submit" class="btn primary">Enregistrer le prélèvement</button></div></form></dialog><dialog id="charge-dialog" class="dialog schedule-dialog" aria-labelledby="dialog-title"><form id="charge-form" class="dialog-inner">
-<div class="dialog-title"><div><div class="theme-eyebrow">FICHE DE CHARGE</div><h2 id="dialog-title">Programmer une charge</h2></div><button type="button" class="close" id="close-dialog" aria-label="Fermer">×</button></div>
-<div class="schedule-fields">
+<div class="dialog-title"><div><div class="theme-eyebrow">FICHE DE CHARGE</div><h2 id="dialog-title">Programmer une charge</h2></div><button type="button" class="btn tiny" id="charge-info" aria-label="Aide à la programmation" aria-expanded="false">ⓘ</button><button type="button" class="close" id="close-dialog" aria-label="Fermer">×</button></div>
+<div id="charge-info-panel" class="schedule-help" hidden><strong>Comment programmer une charge ?</strong><p>Mensuelle fixe : même montant chaque mois. Certains mois : même montant uniquement les mois choisis. Échéancier personnalisé : chaque mois a son montant ; seul le tableau de l’année choisie fait foi. 0 € = aucun prélèvement. Le préremplissage et l’import servent à remplir ce tableau. Une autre année doit être renseignée séparément. Les mois antérieurs à la date d’application restent protégés.</p></div><div class="schedule-fields">
 <div class="formline wide"><label for="charge-name">Nom de la charge</label><input id="charge-name" maxlength="90" required placeholder="Ex. Assurance logement"></div>
-<div class="formline"><label for="charge-amount">Montant habituel (€)</label><input id="charge-amount" type="text" inputmode="decimal" required placeholder="194,34"></div>
+<div class="formline" id="charge-amount-wrap"><label for="charge-amount">Montant par prélèvement (€)</label><input id="charge-amount" type="text" inputmode="decimal" required placeholder="194,34"></div>
 <div class="formline"><label for="charge-owner">Répartition de la charge</label><select id="charge-owner"><option value="common">Commune (selon la répartition du foyer)</option><option value="p1">Perso Personne 1 (100 %)</option><option value="p2">Perso Personne 2 (100 %)</option></select></div>
 <div class="formline wide lab-payer-fields">
 <h3>Compte de prélèvement</h3>
@@ -449,16 +450,16 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <select id="lab-charge-payer-separate"><option value="">À définir…</option><option value="p1">Compte personnel de Personne 1</option><option value="p2">Compte personnel de Personne 2</option></select></div></div>
 <div class="formline" style="margin-top:12px"><label for="lab-charge-effective">Appliquer les changements à partir du mois</label><input id="lab-charge-effective" type="month" required><p class="micro-note">Choisis librement une période future : les échéances antérieures et les résultats déjà validés restent préservés.</p></div><p class="micro-note" id="lab-charge-payer-help"></p></div>
 <div class="formline wide"><label for="charge-debit-day">Jour théorique de prélèvement (facultatif)</label><input id="charge-debit-day" type="number" inputmode="numeric" min="1" max="31" step="1" placeholder="Ex. 15"><p class="micro-note">Si le mois est plus court, le dernier jour est retenu. Sans jour renseigné, la charge reste dans le suivi.</p></div><div class="formline wide"><label class="default-active"><input id="charge-enabled-default" type="checkbox" checked><span>Charge activée par défaut aux échéances programmées</span></label></div>
-<div class="formline wide"><label for="schedule-type">Fréquence des prélèvements</label><select id="schedule-type"><option value="monthly">Tous les mois (12/12)</option><option value="ten">Mois sélectionnés (ex. 10/12)</option><option value="quarterly">Trimestrielle (tous les 3 mois)</option><option value="annual">Annuelle (1 mois par an)</option><option value="custom">Échéancier personnalisé (montants par mois)</option></select></div>
+<div class="formline wide"><label for="schedule-type">Type de programmation</label><select id="schedule-type"><option value="monthly">Mensuelle fixe (12/12)</option><option value="ten">Certains mois uniquement</option><option value="custom">Échéancier personnalisé</option></select><p class="micro-note" id="schedule-mode-note"></p></div>
 <div class="formline"><label for="schedule-start">Début (facultatif)</label><input id="schedule-start" type="month"></div><div class="formline"><label for="schedule-end">Fin (facultative)</label><input id="schedule-end" type="month"></div>
 <div class="formline wide schedule-month-picker hidden" id="schedule-month-picker"><label>Mois habituels de prélèvement (choisis librement)</label><div class="month-picks" id="schedule-months"></div><p class="micro-note" id="chosen-months-count"></p></div>
 <div class="formline wide schedule-anchor-wrap hidden" id="schedule-anchor-wrap"><label for="schedule-anchor">Premier mois de prélèvement</label><select id="schedule-anchor"></select></div>
 </div>
-<div class="ocr-entry"><div><strong>📷 Importer une photo d’échéancier</strong><p>Reconnaissance des dates et mensualités, avec vérification obligatoire avant l’enregistrement. Fonctionnement de l’OCR avec connexion internet.</p></div><button type="button" class="btn secondary" id="open-ocr">📷 Lire une photo</button></div>
-<div class="schedule-calendar-head"><div><strong>Échéancier <span id="schedule-year-label"></span></strong><p>Le montant en filigrane est prévu automatiquement. Saisis un montant pour <strong>ce mois seulement</strong>, ou 0 € pour une dispense.</p></div><div class="year-controls"><button type="button" id="schedule-prev-year" title="Année précédente" aria-label="Année précédente">‹</button><input id="schedule-year" type="number" inputmode="numeric" min="2000" max="2100" aria-label="Année de l'échéancier"><button type="button" id="schedule-next-year" title="Année suivante" aria-label="Année suivante">›</button></div></div>
+<details class="schedule-help" id="schedule-prefill" hidden><summary><strong>Préremplissage rapide (facultatif)</strong></summary><p>Choisis les mois et un montant de départ, puis corrige les exceptions dans le tableau. Seule l’année affichée est remplie.</p><div class="formline"><label for="schedule-prefill-amount">Montant de départ (€)</label><input id="schedule-prefill-amount" type="text" inputmode="decimal" placeholder="Ex. 65,00"></div><div id="schedule-prefill-months" class="month-picks"></div><button type="button" class="btn secondary" id="schedule-prefill-apply">Préremplir le tableau</button></details><div class="ocr-entry" id="schedule-import" hidden><div><strong>Importer un échéancier</strong><p>Photo ou capture d’écran ; vérifie les mensualités avant l’enregistrement. Connexion Internet requise.</p></div><button type="button" class="btn secondary" id="open-ocr">Importer</button></div>
+<div class="schedule-calendar-head" id="schedule-calendar-head"><div><strong>Échéancier <span id="schedule-year-label"></span></strong><p id="schedule-calendar-note"></p></div><div class="year-controls"><button type="button" id="schedule-prev-year" title="Année précédente" aria-label="Année précédente">‹</button><input id="schedule-year" type="number" inputmode="numeric" min="2000" max="2100" aria-label="Année de l'échéancier"><button type="button" id="schedule-next-year" title="Année suivante" aria-label="Année suivante">›</button></div></div>
 <div class="schedule-grid" id="schedule-grid"></div>
 <div class="schedule-sum" id="schedule-annual-sum"></div>
-<div class="schedule-help"><strong>À retenir :</strong> les cases du calendrier créent des exceptions pour l'année affichée. Elles n'affectent pas les autres années. Une case laissée vide reprend la programmation habituelle. Les mois à 0 € ne sont pas ajoutés aux charges.</div>
+<div class="schedule-help" id="schedule-help" hidden></div>
 <p id="charge-error" class="charge-error" role="alert" aria-live="assertive" hidden></p><div class="dialog-actions"><button type="button" id="delete-charge" class="btn danger hidden">Supprimer</button><div class="right"><button type="button" id="cancel-dialog" class="btn">Annuler</button><button type="submit" class="btn primary">✓ Enregistrer</button></div></div>
 </form></dialog>
 
@@ -509,9 +510,9 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.1.3">
+<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.1.4">
  <div class="beta-gate-card">
-  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.1.3</strong><small>Multi-foyers • synchronisation privée</small></div></div>
+  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.1.4</strong><small>Multi-foyers • synchronisation privée</small></div></div>
   <p class="beta-gate-warn">Une anomalie de fonctionnement ? Merci de la signaler à la personne qui t’a partagé ÉquiComptes.</p>
   <p id="beta-gate-message" class="beta-gate-message" role="status" aria-live="polite">Préparation de la connexion…</p>
   <section id="beta-config-panel" hidden>
@@ -584,7 +585,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <button class="btn" data-v82-action="help">? Aide et suggestions</button>
 <button class="btn" data-v82-action="share">▦ Partager ÉquiComptes</button>
 <button class="btn" data-v82-action="banking">⇄ Changer de mode bancaire</button>
-</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.1.3 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
+</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.1.4 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
 <dialog id="v82-share" class="dialog" aria-labelledby="v82-share-title"><div class="dialog-inner">
 <div class="dialog-title"><h2 id="v82-share-title">Partager ÉquiComptes</h2><button class="close" data-v82-close="v82-share" aria-label="Fermer">×</button></div>
 <p class="note">Faites scanner ce QR code pour ouvrir l'application officielle et l'installer sur un téléphone.</p>
@@ -1212,11 +1213,11 @@ function renderAnnualOverview(){
 
 function setTab(tab){currentTab=tab;for(const t of document.querySelectorAll('.tab'))t.setAttribute('aria-selected',String(t.dataset.tab===tab));for(const pane of document.querySelectorAll('.pane'))pane.classList.toggle('active',pane.id==='pane-'+tab);if(tab==='charges')renderCharges();if(tab==='echeances')renderDebitTracking();if(tab==='historique')renderHistory();if(tab==='partage')renderDebts();window.scrollTo({top:0,behavior:'smooth'})}
 function toast(s){const el=by('toast');el.textContent=s;el.classList.add('show');clearTimeout(toastTimer);toastTimer=setTimeout(()=>el.classList.remove('show'),3300)}
-let chargeDraft=null,scheduleYear=Number(state.month.slice(0,4));
+let chargeDraft=null,scheduleYear=Number(state.month.slice(0,4)),prefillMonths=new Set();
 function readChargeDraftFields(){
  if(!chargeDraft)return;
  chargeDraft.name=by('charge-name').value.trim();chargeDraft.owner=by('charge-owner').value;
- chargeDraft.amount=parseMoney(by('charge-amount').value);chargeDraft.enabled=by('charge-enabled-default').checked;
+ if(by('schedule-type').value!=='custom')chargeDraft.amount=parseMoney(by('charge-amount').value);chargeDraft.enabled=by('charge-enabled-default').checked;
  chargeDraft.schedule.type=by('schedule-type').value;
  chargeDraft.schedule.start=by('schedule-start').value;
  chargeDraft.schedule.end=by('schedule-end').value;
@@ -1225,6 +1226,16 @@ function readChargeDraftFields(){
 function schedulePart(ch,month){return effectiveCharge(ch,month)}
 function scheduleRender(){
  readChargeDraftFields();const sch=chargeDraft.schedule,year=scheduleYear;
+ const custom=sch.type==='custom',legacy=Object.keys(sch.overrides).some(m=>m.slice(0,4)===String(year)),hasOverrides=Object.keys(sch.overrides).length>0;
+ by('charge-amount-wrap').hidden=custom;by('charge-amount').required=!custom;
+ by('schedule-prefill').hidden=!custom;by('schedule-import').hidden=!custom;
+ by('schedule-grid').hidden=!custom&&!legacy;
+ by('schedule-calendar-head').hidden=!custom&&!hasOverrides;
+ by('schedule-help').hidden=!custom&&!legacy;
+ by('schedule-mode-note').textContent=custom?'Chaque mois possède son montant. Sans montant prévu : 0 €.':sch.type==='ten'?'Même montant sur les mois sélectionnés.':'Même montant tous les mois.';
+ by('schedule-calendar-note').textContent=custom?'Tableau définitif : seuls les montants de cette année sont utilisés.':'Anciens ajustements conservés : ils restent prioritaires sur le montant fixe.';
+ by('schedule-help').textContent=custom?'0 € = aucun prélèvement. Les autres années ne sont pas préremplies automatiquement. Les mois antérieurs restent inchangés.':'Les ajustements existants restent prioritaires. Pour créer de nouveaux montants variables, sélectionne Échéancier personnalisé.';
+ by('schedule-prefill-months').innerHTML=MONTHS.map((label,i)=>'<button type="button" class="month-pick" data-prefill-month="'+(i+1)+'" aria-pressed="'+prefillMonths.has(i+1)+'">'+label+'</button>').join('');
  by('schedule-year').value=String(year);by('schedule-year-label').textContent=year;
  by('schedule-month-picker').classList.toggle('hidden',sch.type!=='ten');by('schedule-anchor-wrap').classList.toggle('hidden',!['quarterly','annual'].includes(sch.type));
  by('schedule-months').innerHTML=MONTHS.map((label,i)=>`<button type="button" class="month-pick" data-pick-month="${i+1}" aria-pressed="${sch.months.includes(i+1)}">${label}</button>`).join('');
@@ -1236,19 +1247,22 @@ function scheduleRender(){
  const m=`${year}-${String(i+1).padStart(2,'0')}`,past=!!(previous&&m<from);
  const ch=past?chargeAt(previous,m):chargeDraft;
  const e=ch?schedulePart(ch,m):{amount:0,planned:0,active:false,overridden:false};
- const ov=ch?.schedule?.overrides?.[m];total+=e.amount;
+ const ov=ch?.schedule?.overrides?.[m];total+=e.amount;const locked=m<from||(!custom&&!ov);
  const placeholder=e.planned>0?formatInput(e.planned):'0,00';
  return `<div class="schedule-month-cell${e.active?' due':''}${ov?' exception':''}">
  <div class="month-name">${label} ${year}${ov?'<span title="Exception">✎</span>':''}</div>
- <div class="month-state">${ov?e.amount?'Montant ajusté':'Dispensé / 0 €':e.amount?'Échéance prévue':'Sans prélèvement'}</div>
- <input type="text" inputmode="decimal" data-schedule-month="${m}" value="${ov&&Object.prototype.hasOwnProperty.call(ov,'amount')?formatInput(ov.amount):''}" placeholder="${placeholder}" aria-label="${label} ${year}, montant exceptionnel" autocomplete="off" ${m<from?'disabled title="Période antérieure conservée"':''}>
- ${ov?`<button type="button" data-restore-schedule="${m}">↺ Rétablir</button>`:'<span style="display:block;height:27px"></span>'}</div>`}).join('');
+ <div class="month-state">${custom?(e.amount?'Prélèvement prévu':'Sans prélèvement'):ov?e.amount?'Montant ajusté':'Dispensé / 0 €':e.amount?'Échéance prévue':'Sans prélèvement'}</div>
+ <input type="text" inputmode="decimal" data-schedule-month="${m}" value="${custom?formatInput(e.amount):ov&&Object.prototype.hasOwnProperty.call(ov,'amount')?formatInput(ov.amount):''}" placeholder="${placeholder}" aria-label="${label} ${year}, montant" autocomplete="off" ${locked?'disabled title="Montant protégé ou issu de la programmation fixe"':''}>
+ ${!custom&&ov&&!locked?`<button type="button" data-restore-schedule="${m}">↺ Rétablir</button>`:'<span style="display:block;height:10px"></span>'}</div>`}).join('');
  by('schedule-annual-sum').innerHTML=`<span>Total prévu pour ${year}</span><strong>${fmt(total)}</strong>`;
 }
 function chargeFillForm(ch){
  by('charge-name').value=ch.name;by('charge-amount').value=ch.id?formatInput(ch.amount):'';
  by('charge-owner').value=ch.owner;by('charge-enabled-default').checked=ch.enabled!==false;
  by('charge-debit-day').value=debitDayAt(ch.id,by('lab-charge-effective').value||state.month)||'';
+ if(['quarterly','annual'].includes(ch.schedule.type)){const old=ch.schedule.type;ch.schedule.months=Array.from({length:12},(_,i)=>i+1).filter(m=>old==='quarterly'?(m-ch.schedule.anchor+12)%3===0:m===ch.schedule.anchor);ch.schedule.type='ten'}
+ prefillMonths=new Set(ch.schedule.type==='ten'?ch.schedule.months:Array.from({length:12},(_,i)=>i+1));
+ by('schedule-prefill-amount').value=ch.amount?formatInput(ch.amount):'';by('schedule-prefill').open=false;
  by('schedule-type').value=ch.schedule.type;by('schedule-start').value=ch.schedule.start;
  by('schedule-end').value=ch.schedule.end;by('schedule-anchor').value=ch.schedule.anchor;
  scheduleRender();
@@ -1266,7 +1280,7 @@ function openCharge(id=null){
  chargeDraft=JSON.parse(JSON.stringify(currentData||{id:existing?.id||null,name:'',amount:0,owner:'common',enabled:true,schedule:defSchedule()}));
  chargeDraft.schedule=normalizeSchedule(chargeDraft.schedule);
  if(!existing&&(!chargeDraft.schedule.start||chargeDraft.schedule.start<from))chargeDraft.schedule.start=from;
- scheduleYear=Number(state.month.slice(0,4));
+ scheduleYear=Number(from.slice(0,4));by('charge-info-panel').hidden=true;by('charge-info').setAttribute('aria-expanded','false');
  by('dialog-title').textContent=existing?'Modifier et programmer':'Ajouter une charge';
  by('charge-error').hidden=true;by('charge-error').textContent='';
  by('charge-form').querySelectorAll('button').forEach(el=>el.disabled=false);
@@ -1275,11 +1289,11 @@ function openCharge(id=null){
  function refreshPayer(){
   const month=scope.value,mode=labModeAt(month);
   by('lab-charge-payer-joint').value=existing?labPayer(existing.id,'joint',month):'joint';
-  const prepare=!readOnly&&mode==='joint'&&month===labNextMonth(current);
+  const prepare=false;
   by('lab-charge-payer-separate').value=existing?(prepare?labFuturePayer(existing.id,month):labPayer(existing.id,'separate',month)):'';
   if(existing&&labPayerAmbiguous(existing.id,mode,month))by('lab-charge-payer-'+mode).value='';
   by('lab-charge-joint-wrap').hidden=mode!=='joint';
-  by('lab-charge-separate-wrap').hidden=mode!=='separate'&&!prepare;
+  by('lab-charge-separate-wrap').hidden=mode!=='separate';
   by('lab-charge-joint-wrap').classList.toggle('lab-payer-active',mode==='joint');
   by('lab-charge-separate-wrap').classList.toggle('lab-payer-active',mode==='separate');
   by('lab-charge-payer-help').textContent=readOnly?'Mois passé : consultation seulement.':
@@ -1294,7 +1308,7 @@ function openCharge(id=null){
   chargeDraft=JSON.parse(JSON.stringify(updated||{id:existing?.id||null,name:'',amount:0,owner:'common',enabled:true,schedule:defSchedule()}));
   chargeDraft.schedule=normalizeSchedule(chargeDraft.schedule);
   if(!existing&&(!chargeDraft.schedule.start||chargeDraft.schedule.start<from))chargeDraft.schedule.start=from;
-  by('charge-error').hidden=true;chargeFillForm(chargeDraft);refreshPayer();
+  scheduleYear=Number(from.slice(0,4));by('charge-error').hidden=true;chargeFillForm(chargeDraft);refreshPayer();
  };
  by('delete-charge').classList.toggle('hidden',!existing);
  chargeFillForm(chargeDraft);refreshPayer();
@@ -1314,7 +1328,7 @@ function processCharge(ev){
  if(!validMonth(from)||from<current){chargeError('Choisis un mois actuel ou futur.');return}
  const raw=by('charge-amount').value.trim();
  if(!chargeDraft.name){chargeError('Indique le nom de la charge.');return}
- if(!/^\d+(?:[.,]\d{1,2})?$/.test(raw.replace(/\s/g,''))||chargeDraft.amount>100000000){chargeError('Montant habituel invalide.');return}
+ if(chargeDraft.schedule.type!=='custom'&&(!/^\d+(?:[.,]\d{1,2})?$/.test(raw.replace(/\s/g,''))||chargeDraft.amount>100000000)){chargeError('Montant habituel invalide.');return}
  if(chargeDraft.schedule.start&&chargeDraft.schedule.end&&chargeDraft.schedule.start>chargeDraft.schedule.end){chargeError('La date de fin doit être après la date de début.');return}
  if(chargeDraft.schedule.type==='ten'&&!chargeDraft.schedule.months.length){chargeError('Choisis au moins un mois de prélèvement.');return}
  if(chargeDraft.schedule.end&&chargeDraft.schedule.end<from){chargeError('La date de fin précède le mois d’application.');return}
@@ -1323,7 +1337,7 @@ function processCharge(ev){
  const joint=by('lab-charge-payer-joint').value,personal=by('lab-charge-payer-separate').value;
  if(labModeAt(from)==='joint'&&!joint){chargeError('Confirme le compte payeur de cet abonnement repris.');return}
  if(labModeAt(from)==='separate'&&!['p1','p2'].includes(personal)){chargeError('Choisis un compte personnel payeur.');return}
- if(!['joint','p1','p2'].includes(joint)||!['','p1','p2'].includes(personal)){chargeError('Compte payeur invalide.');return}
+ if((labModeAt(from)==='joint'&&!['joint','p1','p2'].includes(joint))||(labModeAt(from)==='separate'&&!['p1','p2'].includes(personal))){chargeError('Compte payeur invalide.');return}
  if(!existing&&(!chargeDraft.schedule.start||chargeDraft.schedule.start<from))chargeDraft.schedule.start=from;
  const id=existing?.id||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,7));
  const change=chargeRevision(chargeDraft,from);
@@ -1343,7 +1357,7 @@ function processCharge(ev){
  if(existing)state.charges[state.charges.indexOf(existing)]=nextCharge;
  else state.charges.push(nextCharge);
  if(payerChanges[mode])state.lab.payerChanges[mode][id]=payerChanges[mode];
- if(mode==='joint'&&from===labNextMonth(current)&&personal!==labFuturePayer(id,from))labPreparePayer(id,from,personal);
+ // La préparation du changement de mode se fait uniquement dans les paramètres bancaires.
  if(!persist()){
   state.charges=original;
   if(oldDebitTracking===undefined)delete state.lab.debitTracking;else state.lab.debitTracking=oldDebitTracking;
@@ -1578,7 +1592,7 @@ by('charge-groups').addEventListener('change',e=>{
  const ch=state.charges.find(x=>x.id===(toggle||amt));if(!ch)return;
  if(window.EQUI_LAB_TEST&&labChangeError(state.month)){toast(labChangeError(state.month));renderCharges();return}
  const active=chargeVersionForMonth(ch,state.month);active.schedule=normalizeSchedule(active.schedule);
- if(toggle){active.schedule.overrides[state.month]=e.target.checked?{enabled:true,amount:Math.max(effectiveCharge(ch,state.month).amount,active.amount)}:{enabled:false};}
+ if(toggle){const old=active.schedule.overrides[state.month];if(active.schedule.type==='custom'){const amount=old?.amount??effectiveCharge(ch,state.month).amount;if(e.target.checked&&!amount){toast('Renseigne le montant dans l’échéancier personnalisé.');renderCharges();openCharge(ch.id);return}active.schedule.overrides[state.month]={amount,enabled:e.target.checked}}else active.schedule.overrides[state.month]=e.target.checked?{enabled:true,amount:Math.max(effectiveCharge(ch,state.month).amount,active.amount)}:{enabled:false};}
  if(amt){const v=e.target.value.trim().replace(/\s/g,'');if(!/^\d+(?:[.,]\d{1,2})?$/.test(v)){toast('Montant invalide');renderCharges();return}active.schedule.overrides[state.month]={amount:parseMoney(v),enabled:parseMoney(v)>0}}
  persist();renderCharges();
  if(labModeAt(state.month)==='separate'&&effectiveCharge(ch,state.month).active&&!labPayer(ch.id,'separate')){
@@ -1592,13 +1606,37 @@ by('charge-groups').addEventListener('click',e=>{
 by('annual-months').addEventListener('click',e=>{const b=e.target.closest('[data-annual-month]');if(b){switchMonth(b.dataset.annualMonth);renderCharges()}});
 by('schedule-anchor').innerHTML=MONTH_LONG.map((m,i)=>`<option value="${i+1}">${m}</option>`).join('');
 by('charge-amount').addEventListener('input',scheduleRender);
-for(const id of ['charge-enabled-default','schedule-type','schedule-start','schedule-end','schedule-anchor'])by(id).addEventListener('change',scheduleRender);
+for(const id of ['charge-enabled-default','schedule-start','schedule-end','schedule-anchor'])by(id).addEventListener('change',scheduleRender);
+by('charge-info').addEventListener('click',()=>{const p=by('charge-info-panel');p.hidden=!p.hidden;by('charge-info').setAttribute('aria-expanded',String(!p.hidden))});
+by('schedule-type').addEventListener('change',()=>{
+ if(!chargeDraft)return;const sch=chargeDraft.schedule,old=sch.type,next=by('schedule-type').value,from=by('lab-charge-effective').value;
+ if(old===next)return;
+ if(next==='custom'){
+  if(editingId&&!confirm('Passer à un échéancier personnalisé ? Les montants prévus de '+scheduleYear+' seront repris. Les autres années devront être complétées si nécessaire. Les anciens ajustements seront conservés.')){by('schedule-type').value=old;return}
+  chargeDraft.amount=parseMoney(by('charge-amount').value);
+  prefillMonths=new Set(old==='ten'?sch.months:Array.from({length:12},(_,i)=>i+1));by('schedule-prefill-amount').value=chargeDraft.amount?formatInput(chargeDraft.amount):'';
+  for(let i=1;i<=12;i++){const m=scheduleYear+'-'+String(i).padStart(2,'0');if(m<from)continue;const a=effectiveCharge(chargeDraft,m).amount;sch.overrides[m]={amount:a,enabled:a>0}}
+ }else if(old==='custom'){
+  if(!confirm('Revenir à un montant fixe ? Les montants personnalisés à partir du mois d’application seront supprimés. Les mois précédents restent conservés.')){by('schedule-type').value=old;return}
+  for(const key of Object.keys(sch.overrides))if(key>=from)delete sch.overrides[key];
+ }
+ scheduleRender();
+});
+by('schedule-prefill-months').addEventListener('click',e=>{const b=e.target.closest('[data-prefill-month]');if(!b)return;const n=Number(b.dataset.prefillMonth);prefillMonths.has(n)?prefillMonths.delete(n):prefillMonths.add(n);scheduleRender()});
+by('schedule-prefill-apply').addEventListener('click',()=>{
+ if(!chargeDraft||chargeDraft.schedule.type!=='custom')return;const raw=by('schedule-prefill-amount').value.trim().replace(/\s/g,'');
+ if(!/^\d+(?:[.,]\d{1,2})?$/.test(raw)||!prefillMonths.size){toast('Indique un montant valide et au moins un mois.');return}
+ if(!confirm('Remplacer les montants modifiables de '+scheduleYear+' par ce préremplissage ? Les mois non sélectionnés seront à 0 €.'))return;
+ const from=by('lab-charge-effective').value,amount=parseMoney(raw);
+ for(let i=1;i<=12;i++){const m=scheduleYear+'-'+String(i).padStart(2,'0');if(m<from)continue;const a=prefillMonths.has(i)?amount:0;chargeDraft.schedule.overrides[m]={amount:a,enabled:a>0}}
+ scheduleRender();
+});
 by('schedule-months').addEventListener('click',e=>{const b=e.target.closest('[data-pick-month]');if(!b)return;readChargeDraftFields();const n=Number(b.dataset.pickMonth),set=new Set(chargeDraft.schedule.months);set.has(n)?set.delete(n):set.add(n);chargeDraft.schedule.months=[...set].sort((a,b)=>a-b);scheduleRender()});
 by('schedule-grid').addEventListener('change',e=>{const key=e.target.dataset.scheduleMonth;if(!key)return;
  const raw=e.target.value.trim().replace(/\s/g,'');if(key<by('lab-charge-effective').value){toast('Période antérieure protégée');scheduleRender();return}if(raw&&!/^\d+(?:[.,]\d{1,2})?$/.test(raw)){toast('Montant invalide pour '+key);scheduleRender();return}
  readChargeDraftFields();if(raw)chargeDraft.schedule.overrides[key]={amount:parseMoney(raw),enabled:parseMoney(raw)>0};else delete chargeDraft.schedule.overrides[key];scheduleRender();
 });
-by('schedule-grid').addEventListener('click',e=>{const b=e.target.closest('[data-restore-schedule]');if(!b)return;delete chargeDraft.schedule.overrides[b.dataset.restoreSchedule];scheduleRender()});
+by('schedule-grid').addEventListener('click',e=>{const b=e.target.closest('[data-restore-schedule]');if(!b||b.dataset.restoreSchedule<by('lab-charge-effective').value)return;delete chargeDraft.schedule.overrides[b.dataset.restoreSchedule];scheduleRender()});
 function selectScheduleYear(year){if(!Number.isInteger(year)||year<2000||year>2100){toast('Année invalide');return}scheduleYear=year;scheduleRender()}
 by('schedule-prev-year').addEventListener('click',()=>selectScheduleYear(scheduleYear-1));
 by('schedule-next-year').addEventListener('click',()=>selectScheduleYear(scheduleYear+1));
@@ -1723,14 +1761,16 @@ function ocrApply(){if(!ocrParsed||!chargeDraft)return;const year=Number(by('ocr
  const zeros=by('ocr-zero-absent').checked;let edits=0, overwrites=0;
  for(let month=1;month<=12;month++){
   const key=`${year}-${String(month).padStart(2,'0')}`,found=accepted.find(x=>x.month===month);
-  if(!found&&!zeros)continue;
+  if(key<by('lab-charge-effective').value||(!found&&!zeros))continue;
   if(chargeDraft.schedule.overrides[key])overwrites++;
   edits++;
  }
- const phrase=`Appliquer ${accepted.length} mensualité(s) validée(s) à ${year}${zeros?', et 0 € pour les autres mois':''} ?\n${overwrites} exception(s) déjà saisie(s) seront remplacée(s).\n\nLes modifications ne seront définitives qu’après « Enregistrer » dans la fiche de charge.`;
+ if(!edits){ocrStatus('Aucun mois modifiable pour cette date d’application.',true);return}
+ const phrase=`Appliquer ${accepted.length} mensualité(s) validée(s) à ${year}${zeros?', et 0 € pour les autres mois':''} ?\n${overwrites} exception(s) déjà saisie(s) seront remplacée(s).\n\nLes mois antérieurs à la date d’application sont ignorés. Les modifications ne seront définitives qu’après « Enregistrer » dans la fiche de charge.`;
  if(!confirm(phrase))return;
  readChargeDraftFields();for(let m=1;m<=12;m++){
   const key=`${year}-${String(m).padStart(2,'0')}`,row=accepted.find(x=>x.month===m);
+  if(key<by('lab-charge-effective').value)continue;
   if(row)chargeDraft.schedule.overrides[key]={amount:row.amount,enabled:row.amount>0};
   else if(zeros)chargeDraft.schedule.overrides[key]={amount:0,enabled:false};
  }
@@ -2326,7 +2366,7 @@ function labRenderBanking(){
  (p?'<div class="lab-hint lab-good"><strong>Changement programmé</strong><br>Vers : '+esc(labModeName(p.to))+'<br>Date : '+esc(p.effective)+'</div>'+
  '<button class="btn danger" type="button" id="lab-cancel">Annuler cette programmation</button>':
  '<h3>Programmer un nouveau mode</h3><p class="note">Passage vers <strong>'+esc(labModeName(to))+'</strong> le 1er '+esc(next)+'. L’historique des anciens mois est conservé.</p>'+
- '<div class="lab-hint"><b>Comptes de prélèvement</b><br>À définir dans la fiche de chaque charge, dans la rubrique Charges. '+(missing.length?missing.length+' charge(s) doivent encore être renseignées.':'Toutes les charges actives possèdent un compte compatible avec le nouveau mode.')+'</div>'+
+ '<div class="lab-hint"><b>Comptes de prélèvement</b><br>Définis ici les futurs comptes personnels si tu changes de mode bancaire. '+(missing.length?missing.length+' charge(s) doivent encore être renseignées.':'Toutes les charges actives possèdent un compte compatible avec le nouveau mode.')+'</div>'+
  (to==='separate'?labMonthCharges(next).filter(ch=>ch.enabled!==false||effectiveCharge(ch,next).active).map(ch=>{
   const payer=labFuturePayer(ch.id,next);
   return '<label>'+esc(ch.name)+' · payeur à partir de '+esc(labelMonth(next))+'<select data-future-payer="'+esc(ch.id)+'"><option value="">À définir</option>'+
