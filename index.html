@@ -455,7 +455,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <div class="formline wide schedule-month-picker hidden" id="schedule-month-picker"><label>Mois habituels de prélèvement (choisis librement)</label><div class="month-picks" id="schedule-months"></div><p class="micro-note" id="chosen-months-count"></p></div>
 <div class="formline wide schedule-anchor-wrap hidden" id="schedule-anchor-wrap"><label for="schedule-anchor">Premier mois de prélèvement</label><select id="schedule-anchor"></select></div>
 </div>
-<details class="schedule-help" id="schedule-prefill" hidden><summary><strong>Préremplissage rapide (facultatif)</strong></summary><p>Choisis les mois et un montant de départ, puis corrige les exceptions dans le tableau. Seule l’année affichée est remplie.</p><div class="formline"><label for="schedule-prefill-amount">Montant de départ (€)</label><input id="schedule-prefill-amount" type="text" inputmode="decimal" placeholder="Ex. 65,00"></div><div id="schedule-prefill-months" class="month-picks"></div><button type="button" class="btn secondary" id="schedule-prefill-apply">Préremplir le tableau</button></details><div class="ocr-entry" id="schedule-import" hidden><div><strong>Importer un échéancier</strong><p>Photo ou capture d’écran ; vérifie les mensualités avant l’enregistrement. Connexion Internet requise.</p></div><button type="button" class="btn secondary" id="open-ocr">Importer</button></div>
+<details class="schedule-help" id="schedule-prefill" hidden><summary><strong>Préremplissage rapide (facultatif)</strong></summary><p>Choisis les mois et un montant de départ, puis corrige les exceptions dans le tableau. Seule l’année affichée est remplie.</p><div class="formline"><label for="schedule-prefill-amount">Montant de départ (€)</label><input id="schedule-prefill-amount" type="text" inputmode="decimal" placeholder="Ex. 65,00"></div><div id="schedule-prefill-months" class="month-picks"></div><button type="button" class="btn secondary" id="schedule-prefill-apply">Préremplir le tableau</button></details><div class="ocr-entry" id="schedule-import" hidden><div><strong>Importer un échéancier</strong><p>Photo, capture d’écran ou PDF avec texte ; vérifie les mensualités avant l’enregistrement. Connexion Internet requise.</p></div><button type="button" class="btn secondary" id="open-ocr">Importer</button></div>
 <div class="schedule-calendar-head" id="schedule-calendar-head"><div><strong>Échéancier <span id="schedule-year-label"></span></strong><p id="schedule-calendar-note"></p></div><div class="year-controls"><button type="button" id="schedule-prev-year" title="Année précédente" aria-label="Année précédente">‹</button><input id="schedule-year" type="number" inputmode="numeric" min="2000" max="2100" aria-label="Année de l'échéancier"><button type="button" id="schedule-next-year" title="Année suivante" aria-label="Année suivante">›</button></div></div>
 <div class="schedule-grid" id="schedule-grid"></div>
 <div class="schedule-sum" id="schedule-annual-sum"></div>
@@ -469,7 +469,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
  <div class="dialog-title"><div><div class="theme-eyebrow">ASSISTANT D'ÉCHÉANCIER</div><h2 id="ocr-title">📷 Reconnaissance photo</h2></div><button type="button" class="close" id="ocr-close" aria-label="Fermer">×</button></div>
  <p class="ocr-intro">Choisis une photo nette et bien cadrée. Les images ne sont pas ajoutées à la sauvegarde. La reconnaissance fonctionne sur cet appareil avec un moteur à charger par Internet ; aucun résultat ne sera appliqué sans ton accord.</p>
  <div class="ocr-acquire">
-  <div class="ocr-photo-choices"><label class="ocr-file-label" for="ocr-photo">📷 Prendre une photo</label><label class="ocr-file-label" for="ocr-library">🖼️ Choisir une image</label></div>
+  <div class="ocr-photo-choices"><label class="ocr-file-label" for="ocr-photo">📷 Prendre une photo</label><label class="ocr-file-label" for="ocr-library">🖼️ Choisir une image</label><label class="ocr-file-label" for="ocr-pdf">Choisir un PDF</label></div><input type="file" id="ocr-pdf" accept="application/pdf,.pdf" aria-label="Choisir un PDF" hidden>
   <input type="file" id="ocr-photo" accept="image/*" capture="environment" aria-label="Photographier l'échéancier">
   <input type="file" id="ocr-library" accept="image/*" aria-label="Choisir une image d'échéancier">
   <div id="ocr-preview-wrap" class="ocr-preview-wrap hidden"><canvas id="ocr-preview" aria-label="Aperçu de l'échéancier photographié"></canvas><div class="ocr-preview-actions"><button type="button" class="btn tiny" id="ocr-rotate">↻ Tourner de 90°</button><label class="ocr-contrast"><input id="ocr-enhance" type="checkbox"> Augmenter le contraste</label></div></div>
@@ -1240,21 +1240,21 @@ function scheduleRender(){
  by('schedule-month-picker').classList.toggle('hidden',sch.type!=='ten');by('schedule-anchor-wrap').classList.toggle('hidden',!['quarterly','annual'].includes(sch.type));
  by('schedule-months').innerHTML=MONTHS.map((label,i)=>`<button type="button" class="month-pick" data-pick-month="${i+1}" aria-pressed="${sch.months.includes(i+1)}">${label}</button>`).join('');
  by('chosen-months-count').textContent=`${sch.months.length} mois sélectionnés. Pour une assurance sur 10 mois, choisis les dix mois réellement prélevés.`;
- let total=0;
+ let total=0,count=0;
  const from=by('lab-charge-effective').value||state.month;
  const previous=editingId?(labIsClosed(state.month)?labMonthCharges(state.month):state.charges).find(x=>x.id===editingId):null;
  by('schedule-grid').innerHTML=MONTHS.map((label,i)=>{
  const m=`${year}-${String(i+1).padStart(2,'0')}`,past=!!(previous&&m<from);
  const ch=past?chargeAt(previous,m):chargeDraft;
  const e=ch?schedulePart(ch,m):{amount:0,planned:0,active:false,overridden:false};
- const ov=ch?.schedule?.overrides?.[m];total+=e.amount;const locked=m<from||(!custom&&!ov);
+ const ov=ch?.schedule?.overrides?.[m];total+=e.amount;if(e.amount>0)count++;const locked=m<from||(!custom&&!ov);
  const placeholder=e.planned>0?formatInput(e.planned):'0,00';
  return `<div class="schedule-month-cell${e.active?' due':''}${ov?' exception':''}">
  <div class="month-name">${label} ${year}${ov?'<span title="Exception">✎</span>':''}</div>
  <div class="month-state">${custom?(e.amount?'Prélèvement prévu':'Sans prélèvement'):ov?e.amount?'Montant ajusté':'Dispensé / 0 €':e.amount?'Échéance prévue':'Sans prélèvement'}</div>
  <input type="text" inputmode="decimal" data-schedule-month="${m}" value="${custom?formatInput(e.amount):ov&&Object.prototype.hasOwnProperty.call(ov,'amount')?formatInput(ov.amount):''}" placeholder="${placeholder}" aria-label="${label} ${year}, montant" autocomplete="off" ${locked?'disabled title="Montant protégé ou issu de la programmation fixe"':''}>
  ${!custom&&ov&&!locked?`<button type="button" data-restore-schedule="${m}">↺ Rétablir</button>`:'<span style="display:block;height:10px"></span>'}</div>`}).join('');
- by('schedule-annual-sum').innerHTML=`<span>Total prévu pour ${year}</span><strong>${fmt(total)}</strong>`;
+ by('schedule-annual-sum').innerHTML=`<span>Total prévu pour ${year} · ${count} prélèvement(s)</span><strong>${fmt(total)}</strong>`;
 }
 function chargeFillForm(ch){
  by('charge-name').value=ch.name;by('charge-amount').value=ch.id?formatInput(ch.amount):'';
@@ -1646,7 +1646,7 @@ by('schedule-year').addEventListener('change',e=>selectScheduleYear(Number(e.tar
 // V6 – reconnaissance photo assistée, non destructive : les modifications restent dans chargeDraft.
 let ocrFile=null,ocrImage=null,ocrAngle=0,ocrCanvas=null,ocrParsed=null,ocrBusy=false;
 function ocrStatus(message,error=false){const el=by('ocr-status');el.textContent=message;el.classList.toggle('error',error)}
-function ocrOpen(){if(!chargeDraft)return;readChargeDraftFields();by('ocr-review').classList.add('hidden');by('ocr-photo').value='';by('ocr-library').value='';by('ocr-text').value='';by('ocr-zero-absent').checked=false;
+function ocrOpen(){if(!chargeDraft)return;readChargeDraftFields();by('ocr-review').classList.add('hidden');by('ocr-photo').value='';by('ocr-library').value='';by('ocr-pdf').value='';by('ocr-text').value='';by('ocr-zero-absent').checked=false;
  by('ocr-year').value=String(scheduleYear);ocrFile=null;ocrImage=null;ocrAngle=0;ocrParsed=null;by('ocr-preview-wrap').classList.add('hidden');by('ocr-start').disabled=true;
  ocrStatus('Sélectionne une photo pour commencer.');by('ocr-progress-wrap').classList.add('hidden');
  const d=by('ocr-dialog');if(d.showModal)d.showModal();else d.setAttribute('open','');}
@@ -1658,6 +1658,23 @@ async function ocrLoadImage(file){
  try{const src=URL.createObjectURL(file);const img=new Image();try{await new Promise((resolve,reject)=>{img.onload=resolve;img.onerror=reject;img.src=src})}finally{URL.revokeObjectURL(src)}
  ocrImage=img;ocrDraw();by('ocr-preview-wrap').classList.remove('hidden');by('ocr-start').disabled=false;ocrStatus('Photo prête. Vérifie son orientation, puis lance la reconnaissance.');}
  catch(e){ocrStatus('Format photo non reconnu. Essaie une image JPEG ou PNG.',true)}
+}
+async function ocrLoadPdf(file){
+ if(!file||ocrBusy)return;if(file.size>25*1024*1024){ocrStatus('PDF trop volumineux (maximum 25 Mo).',true);return}
+ if(!confirm('Lecture locale du PDF avec une bibliothèque téléchargée sur Internet. Le fichier ne sera pas envoyé. Continuer ?'))return;
+ ocrBusy=true;ocrImage=null;ocrParsed=null;by('ocr-preview-wrap').classList.add('hidden');by('ocr-review').classList.add('hidden');by('ocr-start').disabled=true;by('ocr-parse-text').disabled=true;let doc;
+ try{ocrStatus('Lecture du PDF…');const base='https://cdnjs.cloudflare.com/ajax/libs/pdf.js/4.10.38/';
+ const lib=await import(base+'pdf.min.mjs');lib.GlobalWorkerOptions.workerSrc=base+'pdf.worker.min.mjs';
+ doc=await lib.getDocument({data:new Uint8Array(await file.arrayBuffer()),isEvalSupported:false}).promise;
+ if(doc.numPages>30)throw Error('Maximum 30 pages.');
+ const lines=[];for(let i=1;i<=doc.numPages;i++){const page=await doc.getPage(i),data=await page.getTextContent(),rows=[];
+ for(const item of data.items){if(!item.str||!item.transform)continue;const y=item.transform[5],x=item.transform[4];let row=rows.find(r=>Math.abs(r.y-y)<3);if(!row){row={y,parts:[]};rows.push(row)}row.parts.push({x,str:item.str})}
+ rows.sort((a,b)=>b.y-a.y).forEach(r=>lines.push(r.parts.sort((a,b)=>a.x-b.x).map(p=>p.str).join(' ')))}
+ const txt=lines.join('\n');if(!txt.trim())throw Error('PDF scanné sans texte : utilise une capture d’écran et la reconnaissance photo.');
+ by('ocr-text').value=txt;const years=new Set(txt.split(/\r?\n/).map(line=>ocrExtractDate(line)?.year).filter(y=>y>=2000&&y<=2100));if(years.size===1)by('ocr-year').value=String([...years][0]);
+ ocrStatus('PDF lu. Vérifie les échéances détectées.');ocrAnalyzeText();
+ }catch(e){ocrStatus('Lecture PDF impossible : '+(e.message||'utilise une capture ou colle le texte.'),true);by('ocr-manual').open=true}
+ finally{if(doc)try{await doc.destroy()}catch{}ocrBusy=false;by('ocr-parse-text').disabled=false}
 }
 function ocrDraw(){if(!ocrImage)return;const img=ocrImage,angle=((ocrAngle%360)+360)%360;
  const scale=Math.min(1,2200/Math.max(img.naturalWidth,img.naturalHeight));const sw=Math.max(1,Math.round(img.naturalWidth*scale)),sh=Math.max(1,Math.round(img.naturalHeight*scale));const rotate=angle===90||angle===270;
@@ -1781,6 +1798,7 @@ by('ocr-close').addEventListener('click',ocrClose);by('ocr-cancel').addEventList
 by('ocr-dialog').addEventListener('cancel',e=>{if(ocrBusy)e.preventDefault()});
 by('ocr-photo').addEventListener('change',e=>ocrLoadImage(e.target.files[0]));
 by('ocr-library').addEventListener('change',e=>ocrLoadImage(e.target.files[0]));
+by('ocr-pdf').addEventListener('change',e=>ocrLoadPdf(e.target.files[0]));
 by('ocr-rotate').addEventListener('click',()=>{ocrAngle=(ocrAngle+90)%360;ocrDraw()});
 by('ocr-enhance').addEventListener('change',ocrDraw);
 by('ocr-start').addEventListener('click',ocrReadPhoto);
