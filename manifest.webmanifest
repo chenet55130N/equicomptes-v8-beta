@@ -1,8 +1,8 @@
 {
   "id": "./?equicomptes-v8-beta",
-  "name": "ÉquiComptes V9.1.3",
+  "name": "ÉquiComptes V9.1.4",
   "short_name": "ÉquiComptes V9",
-  "description": "ÉquiComptes V9.1.3 : choix des comptes bancaires, charges équitables et synchronisation privée avec mode hors ligne.",
+  "description": "ÉquiComptes V9.1.4 : choix des comptes bancaires, charges équitables et synchronisation privée avec mode hors ligne.",
   "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
