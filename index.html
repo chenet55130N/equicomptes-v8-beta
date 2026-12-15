@@ -6,10 +6,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 
 <meta name="theme-color" content="#10233f">
-<meta name="application-name" content="ÉquiComptes V9.1.4">
+<meta name="application-name" content="ÉquiComptes V9.1.5">
 <meta name="apple-mobile-web-app-title" content="ÉquiComptes V9">
 <meta name="description" content="Répartition des salaires, échéanciers photo ou manuels, revenus complémentaires et remboursements à 50/50.">
-<title>ÉquiComptes V9.1.4 · Multi-foyers synchronisés</title>
+<title>ÉquiComptes V9.1.5 · Multi-foyers synchronisés</title>
 <link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-v9-192.png">
 <link rel="apple-touch-icon" href="./icon-v9-192.png">
@@ -358,7 +358,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 </head>
 <body>
 <div class="app">
-<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.1.4</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label class="month-compact"><input id="month" class="month-input" type="month" aria-label="Choisir le mois"><span class="month-input month-compact-face" aria-hidden="true" id="month-numeric">—</span></label></div></header>
+<header class="top"><div class="brand"><div class="brand-mark" aria-hidden="true" id="brand-mark">⚖</div><div class="brand-identity"><h1>ÉquiComptes <span class="beta-label">V9.1.5</span></h1><p>Un partage juste, en un clin d’œil</p></div><button id="v82-open-menu" type="button" class="btn" aria-haspopup="dialog" aria-controls="v82-menu" aria-expanded="false">☰ Menu</button><button class="theme-launch" type="button" id="open-themes" aria-haspopup="dialog" aria-label="Changer le thème"><span aria-hidden="true">◐</span><span class="theme-launch-text">Thèmes</span><span class="theme-current" id="theme-current">Signature</span></button><button class="settings-launch" id="open-settings" type="button" aria-label="Ouvrir les paramètres" title="Paramètres">⚙</button></div><div class="period-row"><div><div class="eyebrow">Répartition du mois</div><div class="period" id="period-label">—</div></div><label class="month-compact"><input id="month" class="month-input" type="month" aria-label="Choisir le mois"><span class="month-input month-compact-face" aria-hidden="true" id="month-numeric">—</span></label></div></header>
 <div class="beta-sync-strip" aria-label="Connexion et foyer">
   <div class="beta-strip-status">
     <span id="beta-sync-indicator" role="status" aria-live="polite" data-sync-state="neutral">Connexion en cours…</span>
@@ -401,7 +401,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <div class="debit-metrics"><div><small>Charges prévues</small><strong id="debit-total">—</strong></div><div><small>Déjà prélevé (réel)</small><strong id="debit-paid">—</strong></div></div>
 <progress id="debit-progress" value="0" max="1" aria-label="Progression des prélèvements"></progress>
 <p class="note" id="debit-count"></p><p class="note" id="debit-difference" hidden></p><div id="debit-accounts" class="debit-accounts"></div></div>
-<div class="card"><p class="note">Coche uniquement les prélèvements effectivement constatés sur le compte. Le jour théorique se règle dans la fiche de charge ou directement ci-dessous. Le pointage ne modifie ni les charges ni les virements calculés.</p><label class="field-label" for="debit-filter">Afficher</label><select id="debit-filter"><option value="all">Toutes les échéances</option><option value="pending">À prélever</option><option value="paid">Validées</option></select><p class="note" id="debit-month-note" hidden></p><div id="debit-list"></div></div></section>
+<div class="card"><p class="note">Coche uniquement les prélèvements effectivement constatés sur le compte. Les dépenses cochées restent visibles dans la liste complète. Le jour théorique se règle dans la fiche de charge ou directement ci-dessous. Le pointage ne modifie ni les charges ni les virements calculés.</p><label class="field-label" for="debit-filter">Afficher</label><select id="debit-filter"><option value="all" selected>Toutes les échéances</option><option value="pending">À prélever uniquement</option><option value="paid">Validées uniquement</option></select><p class="note" id="debit-month-note" hidden></p><div id="debit-list"></div></div></section>
 <section id="pane-charges" class="pane">
 <div class="section-top"><h2>Charges du mois</h2><button id="add-charge-top" class="btn primary tiny">＋ Ajouter</button></div>
 <div class="disclaimer">Les montants suivent automatiquement le calendrier de chaque charge. La case et le montant dans la liste modifient <strong>uniquement le mois affiché</strong> ; touche ✎ pour programmer les autres mois.</div>
@@ -510,9 +510,9 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
   </div>
 </dialog>
 <div id="toast" class="toast" role="status" aria-live="polite"></div>
-<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.1.4">
+<div id="beta-gate" class="beta-gate" role="dialog" aria-modal="true" aria-label="Accès ÉquiComptes V9.1.5">
  <div class="beta-gate-card">
-  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.1.4</strong><small>Multi-foyers • synchronisation privée</small></div></div>
+  <div class="beta-gate-head"><div class="beta-gate-logo">⚖</div><div><strong>ÉquiComptes V9.1.5</strong><small>Multi-foyers • synchronisation privée</small></div></div>
   <p class="beta-gate-warn">Une anomalie de fonctionnement ? Merci de la signaler à la personne qui t’a partagé ÉquiComptes.</p>
   <p id="beta-gate-message" class="beta-gate-message" role="status" aria-live="polite">Préparation de la connexion…</p>
   <section id="beta-config-panel" hidden>
@@ -585,7 +585,7 @@ html[data-bank-mode="separate"] #v9-settings-bank-help{display:none!important}
 <button class="btn" data-v82-action="help">? Aide et suggestions</button>
 <button class="btn" data-v82-action="share">▦ Partager ÉquiComptes</button>
 <button class="btn" data-v82-action="banking">⇄ Changer de mode bancaire</button>
-</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.1.4 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
+</div><p class="footnote" id="v9-menu-version">ÉquiComptes V9.1.5 · Synchronisation Firebase · Données privées du foyer</p></div></dialog>
 <dialog id="v82-share" class="dialog" aria-labelledby="v82-share-title"><div class="dialog-inner">
 <div class="dialog-title"><h2 id="v82-share-title">Partager ÉquiComptes</h2><button class="close" data-v82-close="v82-share" aria-label="Fermer">×</button></div>
 <p class="note">Faites scanner ce QR code pour ouvrir l'application officielle et l'installer sur un téléphone.</p>
@@ -1040,7 +1040,13 @@ function debitSave(next){const old=state.lab.debitTracking;state.lab.debitTracki
 function debitSetPayment(month,id,record){
  const old=debitStore(),payments={...old.payments},rows={...debitRecords(month)},key=debitKey(id);
  if(record)rows[key]=record;else delete rows[key];
- payments[month]=rows;return debitSave({...old,payments});
+ payments[month]=rows;
+ const filter=by('debit-filter'),previous=filter.value;
+ // Garder visible la charge dont le pointage vient de changer.
+ if((record&&previous==='pending')||(!record&&previous==='paid'))filter.value='all';
+ const saved=debitSave({...old,payments});
+ if(!saved&&filter.value!==previous){filter.value=previous;renderDebitTracking()}
+ return saved;
 }
 function debitOpenPayment(row,month){
  const dlg=by('debit-dialog');dlg.dataset.month=month;dlg.dataset.charge=row.id;
